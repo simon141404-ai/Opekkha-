@@ -7,7 +7,7 @@ interface OpekkhaMarkProps {
   size?: number;
   /**
    * `emblem` is the crescent + hourglass badge that stays readable at 24–96px.
-   * `full` is the whole lockup with the অপেক্ষা calligraphy (200px and up).
+   * `full` adds the অপেক্ষা wordmark as live text underneath, for 160px and up.
    */
   variant?: OpekkhaMarkVariant;
   /** Turns the CSS keyframes off, e.g. for print or reduced motion. */
@@ -80,18 +80,17 @@ export function OpekkhaMark({
   title,
 }: OpekkhaMarkProps) {
   if (variant === 'full') {
-    // The lockup is a standalone asset so the artwork lives in exactly one place.
+    // The wordmark is typeset, not drawn: hand-built Bengali paths never read cleanly.
     return (
-      <img
-        src="/opekkha-mark.svg"
-        width={size}
-        height={size}
-        alt={title || 'অপেক্ষা'}
-        className={className}
-        loading="eager"
-        decoding="async"
-        draggable={false}
-      />
+      <span className={className} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: size * 0.02 }}>
+        <OpekkhaMark variant="emblem" size={size * 0.62} animated={animated} />
+        <span
+          className="font-editorial"
+          style={{ fontSize: size * 0.19, fontWeight: 700, lineHeight: 1.35, color: INK, whiteSpace: 'nowrap' }}
+        >
+          {title || 'অপেক্ষা'}
+        </span>
+      </span>
     );
   }
 

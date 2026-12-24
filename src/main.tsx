@@ -52,13 +52,18 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   </React.StrictMode>
 );
 
-// Hand over from the HTML boot splash once React has painted its first frame.
+// Hand over from the HTML boot splash once React has painted its first frame,
+// holding it long enough for the wordmark intro to finish instead of cutting it.
 const bootSplash = document.getElementById('opekkha-boot');
 if (bootSplash) {
+  const INTRO_MS = 520;
+  const remaining = Math.max(0, INTRO_MS - performance.now());
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      bootSplash.classList.add('okb-out');
-      window.setTimeout(() => bootSplash.remove(), 600);
+      window.setTimeout(() => {
+        bootSplash.classList.add('okb-out');
+        window.setTimeout(() => bootSplash.remove(), 600);
+      }, remaining);
     });
   });
 }

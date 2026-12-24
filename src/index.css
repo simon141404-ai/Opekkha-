@@ -904,7 +904,7 @@ main article p.line-clamp-3 {
    Opekkha mark: crescent + hourglass motion
    Shared by the header/footer badge and any in-app use of
    <OpekkhaMark />. Keyframes are prefixed so they cannot clash with
-   the copy embedded in public/opekkha-mark.svg.
+   the copy embedded in public/opekkha-emblem.svg.
    --------------------------------------------------------------- */
 
 @keyframes okmFloatCrescent {
