@@ -81,6 +81,23 @@ function extractSpeakableBlocks(body: string): string[] {
     .filter((block) => block.length > 1);
 }
 
+/** Hard-split a long sentence so no chunk outgrows the server TTS limit. */
+function splitLongText(text: string, max: number): string[] {
+  if (text.length <= max) return [text];
+  const parts: string[] = [];
+  let buffer = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    if (buffer && (buffer + ' ' + word).length > max) {
+      parts.push(buffer);
+      buffer = word;
+    } else {
+      buffer = buffer ? `${buffer} ${word}` : word;
+    }
+  }
+  if (buffer) parts.push(buffer);
+  return parts;
+}
+
 /** Split blocks into sentence-sized chunks so seeking and rate changes stay snappy. */
 function chunkBlocks(blocks: string[]): string[] {
   const chunks: string[] = [];
@@ -89,13 +106,13 @@ function chunkBlocks(blocks: string[]): string[] {
     let buffer = '';
     for (const sentence of sentences) {
       if (buffer && (buffer + ' ' + sentence).length > CHUNK_CHARS) {
-        chunks.push(buffer);
+        chunks.push(...splitLongText(buffer, CHUNK_CHARS));
         buffer = sentence;
       } else {
         buffer = buffer ? `${buffer} ${sentence}` : sentence;
       }
     }
-    if (buffer) chunks.push(buffer);
+    if (buffer) chunks.push(...splitLongText(buffer, CHUNK_CHARS));
   }
   return chunks;
 }
