@@ -967,25 +967,25 @@ main article p.line-clamp-3 {
 
 .okm-crescent {
   transform-origin: 120px 120px;
-  animation: okmCrescentFloat 4s ease-in-out infinite;
+  animation: okmCrescentFloat 6s ease-in-out infinite;
 }
 
 .okm-hourglass {
   transform-origin: 120px 120px;
-  animation: okmHourglassFlip 6s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+  animation: okmHourglassFlip 9s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
 }
 
 .okm-sand-top {
-  animation: okmDrainSand 6s linear infinite;
+  animation: okmDrainSand 9s linear infinite;
 }
 
 .okm-sand-bottom {
-  animation: okmFillSand 6s linear infinite;
+  animation: okmFillSand 9s linear infinite;
 }
 
 .okm-sand-stream {
   stroke-dasharray: 4 4;
-  animation: okmStreamFlow 0.6s linear infinite, okmStreamFade 6s linear infinite;
+  animation: okmStreamFlow 0.9s linear infinite, okmStreamFade 9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

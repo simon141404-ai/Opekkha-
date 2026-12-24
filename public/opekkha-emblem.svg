@@ -23,21 +23,21 @@
     <style>
       .crescent-group {
         transform-origin: 120px 120px;
-        animation: crescentFloat 4s ease-in-out infinite;
+        animation: crescentFloat 6s ease-in-out infinite;
       }
       .hourglass-body {
         transform-origin: 120px 120px;
-        animation: hourglassFlip 6s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+        animation: hourglassFlip 9s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
       }
       .sand-top {
-        animation: drainSand 6s linear infinite;
+        animation: drainSand 9s linear infinite;
       }
       .sand-bottom {
-        animation: fillSand 6s linear infinite;
+        animation: fillSand 9s linear infinite;
       }
       .sand-stream {
         stroke-dasharray: 4 4;
-        animation: streamFlow 0.6s linear infinite, streamFade 6s linear infinite;
+        animation: streamFlow 0.9s linear infinite, streamFade 9s linear infinite;
       }
 
       @keyframes crescentFloat {
