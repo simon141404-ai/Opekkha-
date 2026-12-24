@@ -83,7 +83,7 @@ import {
 import { ambientAudio, speakBengali, stopSpeaking } from './utils/audioSynth';
 import { exportArticleToEpub, exportSeriesToEpub } from './utils/epubExport';
 import { getOfflineArticle } from './utils/offlineArticles';
-import { parseCurrentLocationToRoute, parseHashToRoute, routeToHash } from './utils/routing';
+import { parseCurrentLocationToRoute, parsePathToRoute, routeToPath } from './utils/routing';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
@@ -401,21 +401,21 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  // Hash routing sync (browser Back / Forward + shareable URLs)
+  // History routing sync (browser Back / Forward + shareable clean URLs)
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHashToRoute(window.location.hash));
+    const onPopState = () => {
+      setRoute(parsePathToRoute(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((next: PageRoute) => {
     setRoute(next);
-    const nextHash = routeToHash(next);
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
+    const nextPath = routeToPath(next);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);

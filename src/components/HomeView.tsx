@@ -25,10 +25,10 @@ import {
   WallImage,
 } from '../types';
 import { calculateReadingTimeMinutes, formatViews, toBnNum } from '../utils/helpers';
-import { routeToHash } from '../utils/routing';
+import { routeToPath } from '../utils/routing';
 import { WallPosterCard } from './WallPoster';
 
-const articleHref = (articleId: string) => routeToHash({ view: 'article', articleId });
+const articleHref = (articleId: string) => routeToPath({ view: 'article', articleId });
 
 // Keeps SPA navigation for plain left clicks, but lets ctrl/cmd/middle click open a real new tab.
 const linkNavHandler =

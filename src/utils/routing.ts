@@ -1,9 +1,9 @@
 import { PageRoute } from '../types';
 
-export function routeToHash(route: PageRoute): string {
+export function routeToPath(route: PageRoute): string {
   switch (route.view) {
     case 'home':
-      return '#/';
+      return '/';
     case 'media':
     case 'wall':
     case 'history':
@@ -19,26 +19,26 @@ export function routeToHash(route: PageRoute): string {
     case 'terms':
     case 'privacy':
     case 'admin':
-      return `#/${route.view}`;
+      return `/${route.view}`;
     case 'article':
-      return `#/article/${encodeURIComponent(route.articleId)}`;
+      return `/article/${encodeURIComponent(route.articleId)}`;
     case 'writer':
-      return `#/writer/${encodeURIComponent(route.authorId)}`;
+      return `/writer/${encodeURIComponent(route.authorId)}`;
     case 'category':
-      return `#/category/${encodeURIComponent(route.category)}`;
+      return `/category/${encodeURIComponent(route.category)}`;
     case 'series-detail':
       return route.episodeId
-        ? `#/series/${encodeURIComponent(route.seriesId)}/${encodeURIComponent(route.episodeId)}`
-        : `#/series/${encodeURIComponent(route.seriesId)}`;
+        ? `/series/${encodeURIComponent(route.seriesId)}/${encodeURIComponent(route.episodeId)}`
+        : `/series/${encodeURIComponent(route.seriesId)}`;
     case 'profile':
-      return route.tab && route.tab !== 'overview' ? `#/profile/${route.tab}` : '#/profile';
+      return route.tab && route.tab !== 'overview' ? `/profile/${route.tab}` : '/profile';
     default:
-      return '#/';
+      return '/';
   }
 }
 
-export function parseHashToRoute(hash: string): PageRoute {
-  const clean = hash.replace(/^#\/?/, '').trim();
+export function parsePathToRoute(pathname: string): PageRoute {
+  const clean = pathname.replace(/^\/+/, '').replace(/\/+$/, '').trim();
   if (!clean) return { view: 'home' };
   const parts = clean.split('/').map((p) => {
     try {
@@ -90,12 +90,14 @@ export function parseHashToRoute(hash: string): PageRoute {
 
 export function parseCurrentLocationToRoute(): PageRoute {
   if (typeof window === 'undefined') return { view: 'home' };
-  if (window.location.hash && window.location.hash !== '#' && window.location.hash !== '#/') {
-    return parseHashToRoute(window.location.hash);
-  }
-  const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '');
-  if (pathname) {
-    return parseHashToRoute(`#/${pathname}`);
-  }
-  return { view: 'home' };
+  return parsePathToRoute(window.location.pathname);
+}
+
+/** Old `/#/article/…` links still live in the wild; send them to the clean path. */
+export function migrateLegacyHashUrl(): void {
+  if (typeof window === 'undefined') return;
+  const { hash } = window.location;
+  if (!hash || !hash.startsWith('#/')) return;
+  const legacy = parsePathToRoute(hash.slice(1));
+  window.history.replaceState(null, '', routeToPath(legacy));
 }

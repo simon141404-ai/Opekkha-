@@ -106,7 +106,7 @@ export function generateArticlesRSS(articles: Article[], siteName: string, siteU
       (a) => `
     <item>
       <title><![CDATA[${a.title}]]></title>
-      <link>${siteUrl}/#/article/${a.id}</link>
+      <link>${siteUrl}/article/${a.id}</link>
       <guid>${a.id}</guid>
       <category><![CDATA[${a.category}]]></category>
       <description><![CDATA[${a.subtitle}]]></description>
@@ -131,7 +131,7 @@ export function generateAudioRSS(seriesList: Series[], siteName: string, siteUrl
     .flatMap((s) =>
       s.episodes.map((ep) => ({
         title: `${s.title} — পর্ব ${ep.number}: ${ep.title}`,
-        link: `${siteUrl}/#/series/${s.id}/${ep.id}`,
+        link: `${siteUrl}/series/${s.id}/${ep.id}`,
         summary: ep.summary,
         duration: ep.durationSec,
       }))

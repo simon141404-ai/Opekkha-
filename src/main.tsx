@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { migrateLegacyHashUrl } from './utils/routing';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -37,6 +38,9 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, Error
     return this.props.children;
   }
 }
+
+// Old `/#/article/…` bookmarks get rewritten to `/article/…` before the first render.
+migrateLegacyHashUrl();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
