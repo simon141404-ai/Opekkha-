@@ -92,6 +92,7 @@ export const ambientAudio = new AmbientAudioEngine();
 export function speakBengali(text: string, onEnd?: () => void): boolean {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
   window.speechSynthesis.cancel();
+  window.dispatchEvent(new Event('opekkha:tts-reset'));
   const clean = text.replace(/^#+\s*/gm, '').replace(/^>\s*/gm, '').slice(0, 3500);
   const utterance = new SpeechSynthesisUtterance(clean);
   utterance.lang = 'bn-BD';
@@ -105,5 +106,6 @@ export function speakBengali(text: string, onEnd?: () => void): boolean {
 export function stopSpeaking(): void {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
+    window.dispatchEvent(new Event('opekkha:tts-reset'));
   }
 }

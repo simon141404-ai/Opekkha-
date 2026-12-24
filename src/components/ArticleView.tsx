@@ -44,6 +44,7 @@ import {
   saveArticleOffline,
 } from '../utils/offlineArticles';
 import { QuoteStudioModal } from './QuoteStudioModal';
+import { ArticleAudioPlayer } from './ArticleAudioPlayer';
 import { VirtualizedWindowList } from './VirtualizedList';
 
 interface ArticleViewProps {
@@ -657,7 +658,7 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
         </div>
       )}
 
-      <div className={`mx-auto px-5 sm:px-8 pb-20 lg:pb-10 ${distractionFree ? 'max-w-3xl pt-20' : 'max-w-[1260px] pt-8 sm:pt-12'}`}>
+      <div className={`mx-auto px-5 sm:px-8 pb-20 lg:pb-10 ${distractionFree ? 'max-w-3xl pt-20' : 'max-w-[1420px] pt-8 sm:pt-12'}`}>
         {/* Breadcrumb */}
         {!distractionFree && (
           <div className="mb-6 flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -953,25 +954,53 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
 
         {/* Featured Image */}
         {article.image && (
-          <figure className="mt-8 max-w-4xl">
+          <figure className="mt-8">
             <img
               src={article.image}
               alt={article.title}
               decoding="async"
               fetchPriority="high"
               referrerPolicy="no-referrer"
-              className="aspect-[16/9] w-full rounded-lg border object-cover"
+              className="aspect-[16/9] max-h-[420px] w-full rounded-lg border object-cover"
               style={{ borderColor: 'var(--border)' }}
             />
           </figure>
         )}
 
-        {/* Reading Layout: Sticky Left Sidebar Widget + Main Article + Right TOC */}
-        <div className={`mt-10 grid gap-8 lg:gap-10 ${distractionFree ? '' : 'lg:grid-cols-12'}`}>
+        {/* Reading layout: sticky left tools + TOC, article, sticky audio reader */}
+        <div
+          className={`mt-10 grid gap-8 lg:gap-8 xl:gap-10 ${
+            distractionFree ? '' : 'lg:grid-cols-[220px_minmax(0,1fr)_250px] xl:grid-cols-[260px_minmax(0,1fr)_290px]'
+          }`}
+        >
+          {/* Audio reader: first in the DOM so mobile shows it right under the hero image */}
+          {!distractionFree && (
+            <aside
+              className="min-w-0 no-print lg:col-start-3 lg:row-start-1"
+              aria-label="অডিও প্লেয়ার ও অ্যাকশন বার"
+            >
+              <div className="sidebar-scroll overscroll-contain lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
+                <ArticleAudioPlayer
+                  articleId={article.id}
+                  title={article.title}
+                  subtitle={article.subtitle}
+                  image={article.image}
+                  body={article.body}
+                  saved={saved}
+                  fontScaleLabel={fontScaleLabel}
+                  onShare={onShare}
+                  onToggleBookmark={() => onToggleBookmark()}
+                  onCycleFontSize={onCycleFontSize || onOpenReaderSettings}
+                  onNotify={onNotify}
+                />
+              </div>
+            </aside>
+          )}
+
           {/* Sticky Left Sidebar Widget (Desktop) */}
           {!distractionFree && (
             <aside
-              className="hidden lg:block lg:col-span-3 min-w-0 no-print"
+              className="hidden lg:block min-w-0 no-print lg:col-start-1 lg:row-start-1"
               aria-label="পড়ার অগ্রগতি, সূচিপত্র ও আরও পড়ুন"
             >
               <div className="sticky top-24 sidebar-scroll max-h-[calc(100vh-7rem)] space-y-3 overflow-y-auto overscroll-contain pr-1">
@@ -1071,7 +1100,7 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
             </aside>
           )}
 
-          <div className={`${distractionFree ? '' : 'lg:col-span-9'} min-w-0 max-w-3xl`}>
+          <div className="min-w-0 max-w-3xl lg:col-start-2 lg:row-start-1">
             {/* Collapsible Mobile TOC */}
             {!distractionFree && headings.length > 0 && (
               <div

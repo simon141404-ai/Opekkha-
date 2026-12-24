@@ -21,9 +21,16 @@ Firebase/Firestore, deployed on Vercel from `main`.
 - `migrateLegacyHashUrl()` in `main.tsx` rewrites old `/#/article/…` bookmarks to the clean path before the first render; keep it until old shared links die out.
 - Header nav items are `<button>`s calling `onNavigate`; only the home cards render real `<a href>` (with `linkNavHandler` keeping ctrl/cmd-click working).
 
+## Article audio reader
+
+- `src/components/ArticleAudioPlayer.tsx` is the sticky Text-to-Speech player mounted by `ArticleView`, so every article page gets it automatically. It needs only `title`, `subtitle`, `image`, `body` and the four action-bar callbacks.
+- Speech is chunked (~170 chars per utterance) because Web Speech has no seek API: the player keeps a word-count based timeline (`WORDS_PER_MINUTE = 130`) and restarts from the chunk that matches the requested time on seek, ±15s and rate change.
+- The timeline is the source of truth for the slider; utterance `onend` only snaps the clock forward and finishes the article. Errors that fire before `onstart` mean the browser has no usable voice — the player pauses and shows a toast instead of racing to the end.
+- `speakBengali`/`stopSpeaking` in `utils/audioSynth.ts` dispatch `opekkha:tts-reset`; the player listens so the header "শুনুন" button and the reader never speak over each other.
+
 ## Article reading layout
 
-- `ArticleView` uses one 12-column grid at `lg`: a 3-column sticky left sidebar (reading progress, action buttons, Zen focus mode, then the TOC and আরও পড়ুন cards) and a 9-column article column capped at `max-w-3xl` so the measure stays readable.
-- The TOC and related cards are rendered from `tocCard` / `relatedCard` locals: inside the left sidebar on desktop, and in an `lg:hidden` block after the article on tablet/mobile. Do not re-add a right-hand column.
+- `ArticleView` uses a 3-column grid from `lg` up: sticky left tools + TOC (`220px`/`260px`), the article column (`max-w-3xl`, so the measure stays readable) and the sticky audio reader (`250px`/`290px`). Columns are pinned with `col-start`/`row-start`, not DOM order.
+- The audio reader is first in the DOM so mobile shows it directly under the hero image; the left sidebar and article are placed explicitly for desktop. The TOC and related cards (`tocCard` / `relatedCard`) stay in the left sidebar on desktop and in an `lg:hidden` block after the article on tablet/mobile.
 - The sidebar is `sticky top-24` with `max-h-[calc(100vh-7rem)] overflow-y-auto` (class `sidebar-scroll`), so tall content scrolls inside it instead of being clipped on short screens.
 - TOC entries come from the rendered prose (`useLayoutEffect` over `h2, h3` in `proseRef`), not from parsing the body, so anchors always resolve. `extractHeadings` is only the pre-measurement fallback.
