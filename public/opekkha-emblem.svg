@@ -1,54 +1,106 @@
-<svg width="170" height="170" viewBox="118 66 170 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="অপেক্ষা">
+<!-- The artwork is drawn on a 240x240 canvas but only fills 24..200 x 20..228 once the
+     crescent swing and the hourglass flip are accounted for, so the viewBox is cropped
+     to that envelope: no dead margin, nothing clipped at any point in the loop. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 20 176 208" width="176" height="208" fill="none" role="img" aria-label="অপেক্ষা">
   <title>অপেক্ষা</title>
-  <style>
-    @keyframes okeFloat {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(-6deg) scale(1.03); }
-    }
-    @keyframes okeDrip {
-      0% { transform: translateY(0px); opacity: 1; }
-      80% { transform: translateY(18px); opacity: 0.9; }
-      100% { transform: translateY(22px); opacity: 0; }
-    }
-    @keyframes okeTop {
-      0%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(0.65); }
-    }
-    @keyframes okeBottom {
-      0%, 100% { transform: scaleY(0.75); }
-      50% { transform: scaleY(1.05); }
-    }
-    .oke-crescent { transform-origin: 200px 145px; animation: okeFloat 3.6s ease-in-out infinite; }
-    .oke-top { transform-origin: 200px 134px; animation: okeTop 3.6s ease-in-out infinite; }
-    .oke-bottom { transform-origin: 200px 180px; animation: okeBottom 3.6s ease-in-out infinite; }
-    .oke-grain-a { animation: okeDrip 1.5s ease-in infinite; }
-    .oke-grain-b { animation: okeDrip 1.5s ease-in infinite 0.5s; }
-    .oke-grain-c { animation: okeDrip 1.5s ease-in infinite 1s; }
-    @media (prefers-reduced-motion: reduce) {
-      .oke-crescent, .oke-top, .oke-bottom, .oke-grain-a, .oke-grain-b, .oke-grain-c { animation: none; }
-    }
-  </style>
+  <defs>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E4D45" />
+      <stop offset="100%" stop-color="#196F63" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9822B" />
+      <stop offset="100%" stop-color="#B85D19" />
+    </linearGradient>
 
-  <!-- Crescent -->
-  <g class="oke-crescent">
-    <path d="M214 76C166 76 132 114 132 156C132 198 168 228 212 226C244 224 268 202 274 176C262 198 238 212 210 212C174 212 148 186 148 152C148 116 174 86 214 76Z" fill="#0F4C4C"/>
-    <path d="M208 84C172 86 148 114 148 148C148 182 174 208 210 208C234 208 254 196 264 178C250 192 232 199 212 199C182 199 160 176 160 148C160 118 180 92 208 84Z" fill="#D4843E"/>
-    <path d="M134 156C146 162 162 174 166 192C152 184 138 172 134 156Z" fill="#0F4C4C"/>
-    <path d="M142 174C154 182 168 192 172 206C158 198 146 186 142 174Z" fill="#FAFAFA"/>
+    <clipPath id="topBulbClip">
+      <path d="M98,68 L142,68 C142,88 124,104 120,115 C116,104 98,88 98,68 Z" />
+    </clipPath>
+    <clipPath id="bottomBulbClip">
+      <path d="M120,125 C124,136 142,152 142,172 L98,172 C98,152 116,136 120,125 Z" />
+    </clipPath>
+
+    <style>
+      .crescent-group {
+        transform-origin: 120px 120px;
+        animation: crescentFloat 4s ease-in-out infinite;
+      }
+      .hourglass-body {
+        transform-origin: 120px 120px;
+        animation: hourglassFlip 6s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+      }
+      .sand-top {
+        animation: drainSand 6s linear infinite;
+      }
+      .sand-bottom {
+        animation: fillSand 6s linear infinite;
+      }
+      .sand-stream {
+        stroke-dasharray: 4 4;
+        animation: streamFlow 0.6s linear infinite, streamFade 6s linear infinite;
+      }
+
+      @keyframes crescentFloat {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(6deg) scale(1.03); }
+      }
+      @keyframes hourglassFlip {
+        0%, 82% { transform: rotate(0deg); }
+        95%, 100% { transform: rotate(180deg); }
+      }
+      @keyframes drainSand {
+        0% { transform: translateY(0px); }
+        80%, 100% { transform: translateY(48px); }
+      }
+      @keyframes fillSand {
+        0% { transform: translateY(48px); }
+        80%, 100% { transform: translateY(0px); }
+      }
+      @keyframes streamFlow {
+        to { stroke-dashoffset: -8; }
+      }
+      @keyframes streamFade {
+        0%, 78% { opacity: 1; }
+        82%, 100% { opacity: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .crescent-group,
+        .hourglass-body,
+        .sand-top,
+        .sand-bottom,
+        .sand-stream {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Crescent and swirl -->
+  <g class="crescent-group">
+    <path d="M145,42 A78,78 0 1,0 185,152 A66,66 0 1,1 145,42 Z" fill="url(#tealGrad)" />
+    <path d="M138,46 A70,70 0 0,0 72,148 A62,62 0 0,1 138,46 Z" fill="url(#amberGrad)" opacity="0.9" />
+    <path d="M68,132 C85,142 98,162 115,176 C92,175 72,158 68,132 Z" fill="url(#tealGrad)" />
   </g>
 
   <!-- Hourglass -->
-  <g>
-    <rect x="173" y="96" width="54" height="6" rx="3" fill="#0F4C4C"/>
-    <rect x="173" y="182" width="54" height="6" rx="3" fill="#0F4C4C"/>
-    <path d="M178 102C178 122 194 132 194 142C194 152 178 162 178 182" stroke="#0F4C4C" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M222 102C222 122 206 132 206 142C206 152 222 162 222 182" stroke="#0F4C4C" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M170 112C170 126 184 134 184 142C184 150 170 158 170 172" stroke="#D4843E" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M230 112C230 126 216 134 216 142C216 150 230 158 230 172" stroke="#D4843E" stroke-width="2.5" stroke-linecap="round"/>
-    <path class="oke-top" d="M183 116C192 113 208 119 217 116C215 126 205 133 200 137C195 133 185 126 183 116Z" fill="#0F4C4C"/>
-    <circle class="oke-grain-a" cx="200" cy="144" r="2.2" fill="#D4843E"/>
-    <circle class="oke-grain-b" cx="199.2" cy="144" r="1.7" fill="#D4843E"/>
-    <circle class="oke-grain-c" cx="200.8" cy="144" r="1.3" fill="#D4843E"/>
-    <path class="oke-bottom" d="M182 180C185 168 195 162 200 162C205 162 215 168 218 180H182Z" fill="#0F4C4C"/>
+  <g class="hourglass-body">
+    <path d="M90,74 C90,94 108,108 108,120 C108,132 90,146 90,166" fill="none" stroke="url(#amberGrad)" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M150,74 C150,94 132,108 132,120 C132,132 150,146 150,166" fill="none" stroke="url(#amberGrad)" stroke-width="3.5" stroke-linecap="round" />
+
+    <g clip-path="url(#topBulbClip)">
+      <path class="sand-top" d="M90,78 Q120,86 150,78 L150,120 L90,120 Z" fill="url(#tealGrad)" />
+    </g>
+
+    <g clip-path="url(#bottomBulbClip)">
+      <path class="sand-bottom" d="M90,175 L90,148 Q120,132 150,148 L150,175 Z" fill="url(#tealGrad)" />
+    </g>
+
+    <line class="sand-stream" x1="120" y1="116" x2="120" y2="168" stroke="#0E4D45" stroke-width="2.5" stroke-linecap="round" />
+
+    <path d="M96,66 L144,66 C144,88 124,105 124,120 C124,135 144,152 144,174 L96,174 C96,152 116,135 116,120 C116,105 96,88 96,66 Z" fill="none" stroke="#0E4D45" stroke-width="4.5" stroke-linejoin="round" />
+
+    <rect x="88" y="60" width="64" height="7" rx="3.5" fill="#0E4D45" />
+    <rect x="88" y="173" width="64" height="7" rx="3.5" fill="#0E4D45" />
   </g>
 </svg>

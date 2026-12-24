@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'opekkha-shell-v3';
+const SHELL_CACHE = 'opekkha-shell-v4';
 const FONT_CACHE = 'opekkha-fonts-v1';
 const ARTICLE_CACHE = 'opekkha-articles-v1';
 

@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
           className="flex items-center gap-2 whitespace-nowrap shrink-0"
           aria-label={siteName}
         >
-          <OpekkhaMark variant="emblem" size={32} title={siteName} className="shrink-0" />
+          <OpekkhaMark variant="emblem" size={36} title={siteName} className="shrink-0" />
           <span className="font-editorial text-xl font-bold tracking-tight" style={{ color: '#1E6B47' }}>
             {siteName}
           </span>

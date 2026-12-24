@@ -902,125 +902,98 @@ main article p.line-clamp-3 {
 
 /* ---------------------------------------------------------------
    Opekkha mark: crescent + hourglass motion
-   Shared by the header/footer badge and any in-app use of
-   <OpekkhaMark />. Keyframes are prefixed so they cannot clash with
-   the copy embedded in public/opekkha-emblem.svg.
+   Shared by the header/footer badge, the error screen and any in-app
+   use of <OpekkhaMark />. Keyframes are prefixed so they cannot clash
+   with the copy embedded in public/opekkha-emblem.svg.
    --------------------------------------------------------------- */
 
-@keyframes okmFloatCrescent {
+@keyframes okmCrescentFloat {
   0%,
   100% {
     transform: rotate(0deg) scale(1);
   }
   50% {
-    transform: rotate(-6deg) scale(1.03);
+    transform: rotate(6deg) scale(1.03);
   }
 }
 
-@keyframes okmSandDrip {
+@keyframes okmHourglassFlip {
+  0%,
+  82% {
+    transform: rotate(0deg);
+  }
+  95%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes okmDrainSand {
   0% {
     transform: translateY(0px);
+  }
+  80%,
+  100% {
+    transform: translateY(48px);
+  }
+}
+
+@keyframes okmFillSand {
+  0% {
+    transform: translateY(48px);
+  }
+  80%,
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes okmStreamFlow {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+@keyframes okmStreamFade {
+  0%,
+  78% {
     opacity: 1;
   }
-  80% {
-    transform: translateY(18px);
-    opacity: 0.9;
-  }
+  82%,
   100% {
-    transform: translateY(22px);
     opacity: 0;
   }
 }
 
-@keyframes okmSandTopShrink {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(0.65);
-  }
-}
-
-@keyframes okmSandBottomGrow {
-  0%,
-  100% {
-    transform: scaleY(0.75);
-  }
-  50% {
-    transform: scaleY(1.05);
-  }
-}
-
-@keyframes okmTextReveal {
-  0% {
-    opacity: 0.35;
-    transform: translateY(4px);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(0px);
-  }
-  100% {
-    opacity: 0.35;
-    transform: translateY(4px);
-  }
-}
-
-@keyframes okmFlourishWave {
-  0%,
-  100% {
-    stroke-dashoffset: 0;
-  }
-  50% {
-    stroke-dashoffset: 18;
-  }
-}
-
-@keyframes okmSweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-}
-
 .okm-crescent {
-  transform-origin: 200px 145px;
-  animation: okmFloatCrescent 3.2s ease-in-out infinite;
+  transform-origin: 120px 120px;
+  animation: okmCrescentFloat 4s ease-in-out infinite;
+}
+
+.okm-hourglass {
+  transform-origin: 120px 120px;
+  animation: okmHourglassFlip 6s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
 }
 
 .okm-sand-top {
-  transform-origin: 200px 134px;
-  animation: okmSandTopShrink 3.2s ease-in-out infinite;
+  animation: okmDrainSand 6s linear infinite;
 }
 
 .okm-sand-bottom {
-  transform-origin: 200px 180px;
-  animation: okmSandBottomGrow 3.2s ease-in-out infinite;
+  animation: okmFillSand 6s linear infinite;
 }
 
-.okm-drip {
-  animation: okmSandDrip 1.4s ease-in infinite;
-}
-
-.okm-calligraphy {
-  animation: okmTextReveal 3.2s ease-in-out infinite;
-}
-
-.okm-flourish {
-  stroke-dasharray: 120;
-  animation: okmFlourishWave 3.2s ease-in-out infinite;
+.okm-sand-stream {
+  stroke-dasharray: 4 4;
+  animation: okmStreamFlow 0.6s linear infinite, okmStreamFade 6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .okm-crescent,
+  .okm-hourglass,
   .okm-sand-top,
   .okm-sand-bottom,
-  .okm-drip,
-  .okm-calligraphy,
-  .okm-flourish {
+  .okm-sand-stream {
     animation: none;
   }
 }

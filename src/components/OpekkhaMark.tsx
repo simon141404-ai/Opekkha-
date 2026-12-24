@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 export type OpekkhaMarkVariant = 'emblem' | 'full';
 
@@ -12,60 +12,103 @@ interface OpekkhaMarkProps {
   variant?: OpekkhaMarkVariant;
   /** Turns the CSS keyframes off, e.g. for print or reduced motion. */
   animated?: boolean;
-  /** Light plate behind the artwork so it holds up on dark surfaces. */
+  /** Clean plate behind the artwork so it holds up on dark surfaces. */
   plate?: boolean;
   className?: string;
   title?: string;
 }
 
-const INK = '#0F4C4C';
-const GOLD = '#D4843E';
-const TERRACOTTA = '#C85A28';
-const PLATE = '#FAFAFA';
+const INK = '#0E4D45';
+const TEAL_DEEP = '#196F63';
+const AMBER = '#D9822B';
+const AMBER_DEEP = '#B85D19';
+const PLATE = '#F8FAFA';
 
-/** Square crop of the 400×400 artwork that contains the emblem only. */
-const EMBLEM_VIEWBOX = '118 66 170 170';
+/** Cropped to the artwork's animation envelope; keep in sync with public/opekkha-emblem.svg. */
+const EMBLEM_VIEWBOX = '24 20 176 208';
 
-function EmblemArt({ animated }: { animated: boolean }) {
-  const motion = animated ? '' : undefined;
+function EmblemArt({ animated, uid }: { animated: boolean; uid: string }) {
+  const motion = (name: string) => (animated ? name : undefined);
+  const tealId = `${uid}-teal`;
+  const amberId = `${uid}-amber`;
+  const topClipId = `${uid}-top`;
+  const bottomClipId = `${uid}-bottom`;
+
   return (
     <>
-      <g className={motion === undefined ? undefined : 'okm-crescent'}>
-        <path
-          d="M214 76C166 76 132 114 132 156C132 198 168 228 212 226C244 224 268 202 274 176C262 198 238 212 210 212C174 212 148 186 148 152C148 116 174 86 214 76Z"
-          fill={INK}
-        />
-        <path
-          d="M208 84C172 86 148 114 148 148C148 182 174 208 210 208C234 208 254 196 264 178C250 192 232 199 212 199C182 199 160 176 160 148C160 118 180 92 208 84Z"
-          fill={GOLD}
-        />
-        <path d="M134 156C146 162 162 174 166 192C152 184 138 172 134 156Z" fill={INK} />
-        <path d="M142 174C154 182 168 192 172 206C158 198 146 186 142 174Z" fill={PLATE} />
+      <defs>
+        <linearGradient id={tealId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={INK} />
+          <stop offset="100%" stopColor={TEAL_DEEP} />
+        </linearGradient>
+        <linearGradient id={amberId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={AMBER} />
+          <stop offset="100%" stopColor={AMBER_DEEP} />
+        </linearGradient>
+        <clipPath id={topClipId}>
+          <path d="M98,68 L142,68 C142,88 124,104 120,115 C116,104 98,88 98,68 Z" />
+        </clipPath>
+        <clipPath id={bottomClipId}>
+          <path d="M120,125 C124,136 142,152 142,172 L98,172 C98,152 116,136 120,125 Z" />
+        </clipPath>
+      </defs>
+
+      <g className={motion('okm-crescent')}>
+        <path d="M145,42 A78,78 0 1,0 185,152 A66,66 0 1,1 145,42 Z" fill={`url(#${tealId})`} />
+        <path d="M138,46 A70,70 0 0,0 72,148 A62,62 0 0,1 138,46 Z" fill={`url(#${amberId})`} opacity="0.9" />
+        <path d="M68,132 C85,142 98,162 115,176 C92,175 72,158 68,132 Z" fill={`url(#${tealId})`} />
       </g>
 
-      <g>
-        <rect x="173" y="96" width="54" height="6" rx="3" fill={INK} />
-        <rect x="173" y="182" width="54" height="6" rx="3" fill={INK} />
-
-        <path d="M178 102C178 122 194 132 194 142C194 152 178 162 178 182" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
-        <path d="M222 102C222 122 206 132 206 142C206 152 222 162 222 182" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
-
-        <path d="M170 112C170 126 184 134 184 142C184 150 170 158 170 172" stroke={GOLD} strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M230 112C230 126 216 134 216 142C216 150 230 158 230 172" stroke={GOLD} strokeWidth="2.5" strokeLinecap="round" />
-
+      <g className={motion('okm-hourglass')}>
         <path
-          className={motion === undefined ? undefined : 'okm-sand-top'}
-          d="M183 116C192 113 208 119 217 116C215 126 205 133 200 137C195 133 185 126 183 116Z"
-          fill={INK}
+          d="M90,74 C90,94 108,108 108,120 C108,132 90,146 90,166"
+          fill="none"
+          stroke={`url(#${amberId})`}
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M150,74 C150,94 132,108 132,120 C132,132 150,146 150,166"
+          fill="none"
+          stroke={`url(#${amberId})`}
+          strokeWidth="3.5"
+          strokeLinecap="round"
         />
 
-        <circle className={motion === undefined ? undefined : 'okm-drip'} cx="200" cy="144" r="2.5" fill={GOLD} />
+        <g clipPath={`url(#${topClipId})`}>
+          <path className={motion('okm-sand-top')} d="M90,78 Q120,86 150,78 L150,120 L90,120 Z" fill={`url(#${tealId})`} />
+        </g>
+
+        <g clipPath={`url(#${bottomClipId})`}>
+          <path
+            className={motion('okm-sand-bottom')}
+            d="M90,175 L90,148 Q120,132 150,148 L150,175 Z"
+            fill={`url(#${tealId})`}
+          />
+        </g>
+
+        <line
+          className={motion('okm-sand-stream')}
+          x1="120"
+          y1="116"
+          x2="120"
+          y2="168"
+          stroke={INK}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="4 4"
+        />
 
         <path
-          className={motion === undefined ? undefined : 'okm-sand-bottom'}
-          d="M182 180C185 168 195 162 200 162C205 162 215 168 218 180H182Z"
-          fill={INK}
+          d="M96,66 L144,66 C144,88 124,105 124,120 C124,135 144,152 144,174 L96,174 C96,152 116,135 116,120 C116,105 96,88 96,66 Z"
+          fill="none"
+          stroke={INK}
+          strokeWidth="4.5"
+          strokeLinejoin="round"
         />
+
+        <rect x="88" y="60" width="64" height="7" rx="3.5" fill={INK} />
+        <rect x="88" y="173" width="64" height="7" rx="3.5" fill={INK} />
       </g>
     </>
   );
@@ -79,6 +122,8 @@ export function OpekkhaMark({
   className,
   title,
 }: OpekkhaMarkProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+
   if (variant === 'full') {
     // The wordmark is typeset, not drawn: hand-built Bengali paths never read cleanly.
     return (
@@ -94,23 +139,41 @@ export function OpekkhaMark({
     );
   }
 
-  return (
+  const svg = (
     <svg
       width={size}
       height={size}
       viewBox={EMBLEM_VIEWBOX}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
       {title ? <title>{title}</title> : null}
-      {plate ? <rect x="118" y="66" width="170" height="170" rx="38" fill={PLATE} /> : null}
-      <EmblemArt animated={animated} />
+      <EmblemArt animated={animated} uid={uid} />
     </svg>
+  );
+
+  if (!plate) return svg;
+
+  return (
+    <span
+      className={className}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: size,
+        height: size,
+        borderRadius: Math.round(size * 0.22),
+        background: PLATE,
+        overflow: 'hidden',
+      }}
+    >
+      {svg}
+    </span>
   );
 }
 

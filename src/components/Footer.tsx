@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = React.memo(({
               className="flex items-center gap-2.5 text-left"
               aria-label={siteName}
             >
-              <OpekkhaMark variant="emblem" size={36} title={siteName} className="shrink-0" />
+              <OpekkhaMark variant="emblem" size={40} title={siteName} className="shrink-0" />
               <span
                 className="font-editorial text-2xl font-bold tracking-tight"
                 style={{ color: '#1E6B47' }}
