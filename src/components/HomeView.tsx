@@ -25,7 +25,19 @@ import {
   WallImage,
 } from '../types';
 import { calculateReadingTimeMinutes, formatViews, toBnNum } from '../utils/helpers';
+import { routeToHash } from '../utils/routing';
 import { WallPosterCard } from './WallPoster';
+
+const articleHref = (articleId: string) => routeToHash({ view: 'article', articleId });
+
+// Keeps SPA navigation for plain left clicks, but lets ctrl/cmd/middle click open a real new tab.
+const linkNavHandler =
+  (onOpen: () => void) =>
+  (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onOpen();
+  };
 
 interface HomeViewProps {
   featuredArticle: Article;
@@ -129,9 +141,9 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
         >
           {/* Left: Featured Image */}
           <div className="lg:col-span-7 overflow-hidden bg-[var(--surface-muted)]">
-            <button
-              type="button"
-              onClick={() => onNavigate({ view: 'article', articleId: featuredArticle.id })}
+            <a
+              href={articleHref(featuredArticle.id)}
+              onClick={linkNavHandler(() => onNavigate({ view: 'article', articleId: featuredArticle.id }))}
               className="block h-full w-full overflow-hidden text-left group"
             >
               <img
@@ -142,7 +154,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 referrerPolicy="no-referrer"
                 className="aspect-[16/10] w-full lg:h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
-            </button>
+            </a>
           </div>
 
           {/* Right: Editorial Details */}
@@ -181,13 +193,13 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(({
                 className="font-editorial text-2xl sm:text-3xl lg:text-[2.25rem] font-bold leading-[1.3]"
                 style={{ color: 'var(--text)', textWrap: 'balance' }}
               >
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ view: 'article', articleId: featuredArticle.id })}
+                <a
+                  href={articleHref(featuredArticle.id)}
+                  onClick={linkNavHandler(() => onNavigate({ view: 'article', articleId: featuredArticle.id }))}
                   className="text-left hover:opacity-85 transition-opacity"
                 >
                   {featuredArticle.title}
-                </button>
+                </a>
               </h1>
 
               <p
@@ -853,9 +865,9 @@ export const ArticleCard: React.FC<ArticleCardProps> = React.memo(({
 
   return (
     <article className="flex flex-col h-full cv-auto-sm">
-      <button
-        type="button"
-        onClick={onOpen}
+      <a
+        href={articleHref(article.id)}
+        onClick={linkNavHandler(onOpen)}
         className="group block overflow-hidden rounded-lg border mb-4"
         style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-muted)' }}
       >
@@ -876,7 +888,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = React.memo(({
             </span>
           </div>
         )}
-      </button>
+      </a>
 
       <div className="flex flex-1 flex-col">
         <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
@@ -900,9 +912,9 @@ export const ArticleCard: React.FC<ArticleCardProps> = React.memo(({
         </div>
 
         <h3 className="font-editorial text-xl font-bold leading-snug" style={{ color: 'var(--text)' }}>
-          <button type="button" onClick={onOpen} className="text-left hover:underline">
+          <a href={articleHref(article.id)} onClick={linkNavHandler(onOpen)} className="hover:underline">
             {article.title}
-          </button>
+          </a>
         </h3>
 
         <p className="mt-2 text-sm leading-relaxed line-clamp-2 flex-1" style={{ color: 'var(--text-muted)' }}>
