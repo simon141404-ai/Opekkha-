@@ -1,0 +1,206 @@
+<svg width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Rich Ambient & Metallic Gradients -->
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="65%" stop-color="#F5F7F6"/>
+      <stop offset="100%" stop-color="#EAEFEF"/>
+    </radialGradient>
+
+    <linearGradient id="tealGrad" x1="140" y1="80" x2="320" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#146363"/>
+      <stop offset="50%" stop-color="#0B3B3C"/>
+      <stop offset="100%" stop-color="#062425"/>
+    </linearGradient>
+
+    <linearGradient id="goldGrad" x1="150" y1="90" x2="310" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2B866"/>
+      <stop offset="50%" stop-color="#D4843E"/>
+      <stop offset="100%" stop-color="#9E521C"/>
+    </linearGradient>
+
+    <linearGradient id="calligraphyGrad" x1="110" y1="280" x2="370" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E4E4E"/>
+      <stop offset="50%" stop-color="#093233"/>
+      <stop offset="100%" stop-color="#135E5E"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B3B3C" flood-opacity="0.12"/>
+    </filter>
+
+    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      @keyframes orbitSlow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes crescentBreathe {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(-4deg) scale(1.025); }
+      }
+      @keyframes sandStream {
+        0% { stroke-dashoffset: 36; opacity: 0.2; }
+        40% { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.2; }
+      }
+      @keyframes sandDrop {
+        0% { transform: translateY(0px) scale(0.7); opacity: 0; }
+        30% { opacity: 1; transform: translateY(8px) scale(1.1); }
+        85% { opacity: 0.9; transform: translateY(24px) scale(0.85); }
+        100% { opacity: 0; transform: translateY(28px) scale(0.4); }
+      }
+      @keyframes sandTopLevel {
+        0%, 100% { transform: scaleY(1) translateY(0px); }
+        50% { transform: scaleY(0.62) translateY(5px); }
+      }
+      @keyframes sandBottomLevel {
+        0%, 100% { transform: scaleY(0.78); }
+        50% { transform: scaleY(1.06); }
+      }
+      @keyframes strokeDraw {
+        0% { stroke-dashoffset: 520; opacity: 0.3; }
+        45%, 80% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.85; }
+      }
+      @keyframes flourishShimmer {
+        0%, 100% { opacity: 0.65; transform: translateX(0px); }
+        50% { opacity: 1; transform: translateX(3px); }
+      }
+      @keyframes sparklePulse {
+        0%, 100% { transform: scale(0.5); opacity: 0.2; }
+        50% { transform: scale(1.25); opacity: 0.95; }
+      }
+
+      .orbit-ring {
+        transform-origin: 240px 168px;
+        animation: orbitSlow 24s linear infinite;
+      }
+      .crescent-emblem {
+        transform-origin: 240px 168px;
+        animation: crescentBreathe 4.2s ease-in-out infinite;
+      }
+      .sand-stream {
+        stroke-dasharray: 6 6;
+        animation: sandStream 1.2s linear infinite;
+      }
+      .sand-particle {
+        transform-origin: 240px 168px;
+        animation: sandDrop 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .sand-upper {
+        transform-origin: 240px 158px;
+        animation: sandTopLevel 4.2s ease-in-out infinite;
+      }
+      .sand-lower {
+        transform-origin: 240px 212px;
+        animation: sandBottomLevel 4.2s ease-in-out infinite;
+      }
+      .calligraphy-stroke {
+        stroke-dasharray: 520;
+        animation: strokeDraw 4.2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+      }
+      .gold-flourish {
+        animation: flourishShimmer 3.5s ease-in-out infinite;
+      }
+      .sparkle-1 { transform-origin: 154px 118px; animation: sparklePulse 2.8s ease-in-out infinite; }
+      .sparkle-2 { transform-origin: 326px 195px; animation: sparklePulse 3.4s ease-in-out 1.1s infinite; }
+      .sparkle-3 { transform-origin: 342px 278px; animation: sparklePulse 3.1s ease-in-out 0.6s infinite; }
+    </style>
+  </defs>
+
+  <!-- Soft Editorial Card Background -->
+  <rect width="480" height="480" rx="32" fill="url(#bgGlow)"/>
+  <rect x="14" y="14" width="452" height="452" rx="24" stroke="#0F4C4C" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- Subtle Rotating Celestial Time Ring -->
+  <g class="orbit-ring">
+    <circle cx="240" cy="168" r="96" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 9" stroke-opacity="0.55"/>
+    <circle cx="240" cy="72" r="3" fill="#D4843E"/>
+    <circle cx="240" cy="264" r="2.5" fill="#0F4C4C" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Main Emblem with Soft Elevation -->
+  <g filter="url(#softShadow)">
+    <!-- Crescent & Poetic Wave -->
+    <g class="crescent-emblem">
+      <!-- Deep Teal Crescent -->
+      <path d="M258 84C198 84 156 130 156 182C156 234 200 270 256 266C294 263 324 236 332 204C316 232 286 250 252 250C208 250 176 218 176 176C176 132 208 96 258 84Z" fill="url(#tealGrad)"/>
+      <!-- Inner Gold Crescent -->
+      <path d="M250 94C206 96 176 130 176 172C176 214 208 246 252 246C282 246 306 230 318 208C300 226 278 235 254 235C216 235 190 206 190 172C190 135 215 103 250 94Z" fill="url(#goldGrad)"/>
+      <!-- Flowing Wave Accents -->
+      <path d="M158 182C174 190 194 205 198 228C180 218 164 202 158 182Z" fill="url(#tealGrad)"/>
+      <path d="M168 205C184 215 200 228 205 245C188 235 173 220 168 205Z" fill="#F7F8F7"/>
+    </g>
+
+    <!-- Hourglass Core -->
+    <g>
+      <!-- Ornate Caps -->
+      <rect x="206" y="108" width="68" height="7" rx="3.5" fill="url(#tealGrad)"/>
+      <rect x="212" y="116" width="56" height="2.5" rx="1.25" fill="url(#goldGrad)"/>
+
+      <rect x="206" y="214" width="68" height="7" rx="3.5" fill="url(#tealGrad)"/>
+      <rect x="212" y="210" width="56" height="2.5" rx="1.25" fill="url(#goldGrad)"/>
+
+      <!-- Glass Curves -->
+      <path d="M214 118C214 143 233 155 233 166C233 177 214 189 214 212" stroke="url(#tealGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M266 118C266 143 247 155 247 166C247 177 266 189 266 212" stroke="url(#tealGrad)" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Outer Gold Aura Curves -->
+      <path d="M204 130C204 147 221 157 221 166C221 175 204 185 204 202" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M276 130C276 147 259 157 259 166C259 175 276 185 276 202" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Upper Sand -->
+      <path class="sand-upper" d="M220 135C231 131 249 138 260 135C257 148 246 156 240 161C234 156 223 148 220 135Z" fill="url(#tealGrad)"/>
+
+      <!-- Continuous Shimmering Sand Stream -->
+      <line class="sand-stream" x1="240" y1="164" x2="240" y2="202" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle class="sand-particle" cx="240" cy="168" r="2.8" fill="#D4843E" filter="url(#goldGlow)"/>
+
+      <!-- Lower Sand Mound -->
+      <path class="sand-lower" d="M218 210C222 195 234 188 240 188C246 188 258 195 262 210H218Z" fill="url(#tealGrad)"/>
+    </g>
+  </g>
+
+  <!-- Sparkle Accents -->
+  <g fill="#D4843E" filter="url(#goldGlow)">
+    <path class="sparkle-1" d="M154 111L156 116L161 118L156 120L154 125L152 120L147 118L152 116Z"/>
+    <path class="sparkle-2" d="M326 189L327.8 193.2L332 195L327.8 196.8L326 201L324.2 196.8L320 195L324.2 193.2Z"/>
+    <path class="sparkle-3" d="M342 272L343.8 276.2L348 278L343.8 279.8L342 284L340.2 279.8L336 278L340.2 276.2Z"/>
+  </g>
+
+  <!-- Refined Artistic Bengali Calligraphy: অপেক্ষা -->
+  <g filter="url(#softShadow)">
+    <!-- Graceful Tapered Matra (Headline Bar) -->
+    <path class="calligraphy-stroke" d="M126 302C185 300 295 300 352 302" stroke="url(#calligraphyGrad)" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- অ (O) with Swash -->
+    <path class="calligraphy-stroke" d="M144 319C152 311 167 312 169 323C171 334 157 339 152 333C148 328 153 322 159 323" stroke="url(#calligraphyGrad)" stroke-width="6" stroke-linecap="round"/>
+    <path class="calligraphy-stroke" d="M168 328C176 340 171 359 151 359C131 359 116 344 110 326" stroke="url(#calligraphyGrad)" stroke-width="6.5" stroke-linecap="round"/>
+    <path class="calligraphy-stroke" d="M171 339L186 326V362" stroke="url(#calligraphyGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Terracotta Gold Accent under অ -->
+    <path class="gold-flourish" d="M116 341C124 354 139 364 154 364" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- পে (Pe) with Sweeping Calligraphic Tail -->
+    <path class="calligraphy-stroke" d="M212 304C197 326 197 364 217 377C237 390 284 377 312 382" stroke="url(#calligraphyGrad)" stroke-width="6.5" stroke-linecap="round"/>
+    <path class="calligraphy-stroke" d="M215 329L230 341L242 321V360" stroke="url(#calligraphyGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Sweeping Gold Underline Flourish -->
+    <path class="gold-flourish" d="M258 386C278 381 296 383 314 389" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- ক্ষা (Kkha) -->
+    <path class="calligraphy-stroke" d="M276 304V360" stroke="url(#calligraphyGrad)" stroke-width="6.5" stroke-linecap="round"/>
+    <path class="calligraphy-stroke" d="M259 324C269 316 289 316 296 329C301 339 289 351 276 346C266 341 271 329 284 331C299 334 309 349 304 362" stroke="url(#calligraphyGrad)" stroke-width="6" stroke-linecap="round"/>
+    <path class="calligraphy-stroke" d="M296 316C304 311 314 316 311 326C309 334 299 334 296 329" stroke="url(#calligraphyGrad)" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- আ-কার (Aa-kar) with Calligraphic Hook -->
+    <path class="calligraphy-stroke" d="M328 304V362" stroke="url(#calligraphyGrad)" stroke-width="7" stroke-linecap="round"/>
+    <path class="calligraphy-stroke" d="M328 317C338 304 353 302 361 310" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
