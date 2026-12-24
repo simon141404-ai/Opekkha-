@@ -845,3 +845,22 @@ main article p.line-clamp-3 {
     color: #000000 !important;
   }
 }
+
+/* Thin scrollbar for the sticky article sidebar so the TOC never gets clipped */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}

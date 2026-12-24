@@ -330,6 +330,8 @@ function escapeXml(unsafe: string): string {
 
 export function extractHeadings(body: string): { id: string; text: string; level: 2 | 3 }[] {
   return body
+    // CMS text can arrive with CRLF line endings; normalise so block splitting works.
+    .replace(/\r\n?/g, '\n')
     .split(/\n\n+/)
     .map((block) => block.trim())
     .filter((block) => block.startsWith('## ') || block.startsWith('### '))

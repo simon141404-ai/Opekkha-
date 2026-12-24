@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -164,7 +164,11 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
     };
   }, []);
 
-  const headings = useMemo(() => extractHeadings(article.body), [article.body]);
+  const parsedHeadings = useMemo(() => extractHeadings(article.body), [article.body]);
+  // TOC entries come from the rendered prose so anchors always match a real element,
+  // even when the body is HTML from the CMS instead of markdown.
+  const [renderedHeadings, setRenderedHeadings] = useState<typeof parsedHeadings>([]);
+  const headings = renderedHeadings.length > 0 ? renderedHeadings : parsedHeadings;
   const articleNotes = useMemo(
     () => notes.filter((n) => n.articleId === article.id),
     [notes, article.id]
@@ -315,6 +319,27 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
     };
   }, [measureOffsets, distractionFree, article.id, fontSizePct]);
 
+  // Read the headings back from the rendered body: guarantees the TOC points at
+  // elements that actually exist (markdown blocks, CMS HTML, CRLF text alike).
+  useLayoutEffect(() => {
+    const root = proseRef.current;
+    if (!root) {
+      setRenderedHeadings([]);
+      return;
+    }
+    const next = Array.from(root.querySelectorAll<HTMLElement>('h2, h3'))
+      .map((el, index) => {
+        if (!el.id) el.id = `sec-${index}`;
+        return {
+          id: el.id,
+          text: (el.textContent || '').trim(),
+          level: (el.tagName === 'H3' ? 3 : 2) as 2 | 3,
+        };
+      })
+      .filter((h) => h.text.length > 0);
+    setRenderedHeadings((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  }, [article.id, article.body, fontSizePct, distractionFree]);
+
   const scrollToHeading = useCallback(
     (id: string) => {
       const el = document.getElementById(id);
@@ -325,6 +350,68 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
       setMobileTocOpen(false);
     },
     [distractionFree]
+  );
+
+  const tocCard = headings.length > 0 && (
+    <div
+      className="rounded-xl border p-4"
+      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+    >
+      <p className="text-xs font-semibold mb-3 inline-flex items-center gap-1.5" style={{ color: 'var(--text)' }}>
+        <List className="h-3.5 w-3.5" style={{ color: 'var(--primary)' }} />
+        Table of contents
+      </p>
+      <ul className="space-y-1 text-sm border-l" style={{ borderColor: 'var(--border)' }}>
+        {headings.map((h) => {
+          const active = activeHeadingId === h.id;
+          return (
+            <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
+              <button
+                type="button"
+                onClick={() => scrollToHeading(h.id)}
+                className="-ml-[1.5px] block w-full border-l-2 py-1 pl-3 text-left text-[13px] leading-snug transition-colors"
+                style={{
+                  borderColor: active ? '#1b5e43' : 'transparent',
+                  color: active ? 'var(--primary)' : 'var(--text-muted)',
+                  fontWeight: active ? 600 : 400,
+                }}
+              >
+                {h.text}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+
+  const relatedCard = related.length > 0 && (
+    <div
+      className="rounded-xl border p-4"
+      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+    >
+      <p className="text-xs font-semibold mb-3" style={{ color: 'var(--text)' }}>
+        আরও পড়ুন
+      </p>
+      <ul className="space-y-4">
+        {related.map((r) => (
+          <li key={r.id}>
+            <button
+              type="button"
+              onClick={() => onNavigate({ view: 'article', articleId: r.id })}
+              className="text-left group"
+            >
+              <p className="text-[11px]" style={{ color: 'var(--primary)' }}>
+                {r.category}
+              </p>
+              <p className="font-editorial text-sm font-bold mt-0.5 group-hover:underline">
+                {r.title}
+              </p>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 
   const handleToggleOffline = async () => {
@@ -449,6 +536,7 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
 
     let headingIdx = 0;
     return article.body
+      .replace(/\r\n?/g, '\n')
       .split(/\n\n+/)
       .map((block, i) => {
         const trimmed = block.trim();
@@ -882,8 +970,11 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
         <div className={`mt-10 grid gap-8 lg:gap-10 ${distractionFree ? '' : 'lg:grid-cols-12'}`}>
           {/* Sticky Left Sidebar Widget (Desktop) */}
           {!distractionFree && (
-            <aside className="hidden lg:block lg:col-span-2 no-print" aria-label="পড়ার অগ্রগতি ও অ্যাকশন বার">
-              <div className="sticky top-24 space-y-3">
+            <aside
+              className="hidden lg:block lg:col-span-3 min-w-0 no-print"
+              aria-label="পড়ার অগ্রগতি, সূচিপত্র ও আরও পড়ুন"
+            >
+              <div className="sticky top-24 sidebar-scroll max-h-[calc(100vh-7rem)] space-y-3 overflow-y-auto overscroll-contain pr-1">
                 {/* Top Box: Reading Progress */}
                 <div
                   className="rounded-[12px] border p-3.5 shadow-xs space-y-2.5"
@@ -974,11 +1065,13 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
                 <p className="text-center text-[10px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   ফন্ট: {fontScaleLabel} · {toBnNum(progress)}%
                 </p>
+                {tocCard}
+                {relatedCard}
               </div>
             </aside>
           )}
 
-          <div className={`${distractionFree ? '' : 'lg:col-span-7'} max-w-3xl min-w-0`}>
+          <div className={`${distractionFree ? '' : 'lg:col-span-9'} min-w-0 max-w-3xl`}>
             {/* Collapsible Mobile TOC */}
             {!distractionFree && headings.length > 0 && (
               <div
@@ -1457,71 +1550,12 @@ export const ArticleView: React.FC<ArticleViewProps> = React.memo(({
             )}
           </div>
 
-          {/* Right Margin Sidebar: TOC & Related */}
+          {/* Tablet / mobile: the same cards stack below the article */}
           {!distractionFree && (
-            <aside className="lg:col-span-3 space-y-8 no-print">
-              <div className="sticky top-24 space-y-8">
-                {headings.length > 0 && (
-                  <div
-                    className="rounded-xl border p-5"
-                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-                  >
-                    <p className="text-xs font-semibold mb-3 inline-flex items-center gap-1.5" style={{ color: 'var(--text)' }}>
-                      <List className="h-3.5 w-3.5" style={{ color: 'var(--primary)' }} />
-                      Table of contents
-                    </p>
-                    <ul className="space-y-1 text-sm border-l" style={{ borderColor: 'var(--border)' }}>
-                      {headings.map((h) => {
-                        const active = activeHeadingId === h.id;
-                        return (
-                          <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
-                            <button
-                              type="button"
-                              onClick={() => scrollToHeading(h.id)}
-                              className="-ml-[1.5px] block w-full border-l-2 py-1 pl-3 text-left text-[13px] leading-snug transition-colors"
-                              style={{
-                                borderColor: active ? '#1b5e43' : 'transparent',
-                                color: active ? 'var(--primary)' : 'var(--text-muted)',
-                                fontWeight: active ? 600 : 400,
-                              }}
-                            >
-                              {h.text}
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                )}
-
-                <div
-                  className="rounded-lg border p-5"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-                >
-                  <p className="text-xs font-semibold mb-3" style={{ color: 'var(--text)' }}>
-                    আরও পড়ুন
-                  </p>
-                  <ul className="space-y-4">
-                    {related.map((r) => (
-                      <li key={r.id}>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate({ view: 'article', articleId: r.id })}
-                          className="text-left group"
-                        >
-                          <p className="text-[11px]" style={{ color: 'var(--primary)' }}>
-                            {r.category}
-                          </p>
-                          <p className="font-editorial text-sm font-bold mt-0.5 group-hover:underline">
-                            {r.title}
-                          </p>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </aside>
+            <div className="space-y-6 lg:hidden no-print">
+              {tocCard}
+              {relatedCard}
+            </div>
           )}
         </div>
       </div>

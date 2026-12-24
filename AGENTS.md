@@ -20,3 +20,10 @@ Firebase/Firestore, deployed on Vercel from `main`.
 - `vercel.json` rewrites everything to `/index.html` so `/admin`, `/media` and article URLs survive a reload. Vercel applies rewrites after the filesystem check, so `/api/*` functions still win.
 - `migrateLegacyHashUrl()` in `main.tsx` rewrites old `/#/article/…` bookmarks to the clean path before the first render; keep it until old shared links die out.
 - Header nav items are `<button>`s calling `onNavigate`; only the home cards render real `<a href>` (with `linkNavHandler` keeping ctrl/cmd-click working).
+
+## Article reading layout
+
+- `ArticleView` uses one 12-column grid at `lg`: a 3-column sticky left sidebar (reading progress, action buttons, Zen focus mode, then the TOC and আরও পড়ুন cards) and a 9-column article column capped at `max-w-3xl` so the measure stays readable.
+- The TOC and related cards are rendered from `tocCard` / `relatedCard` locals: inside the left sidebar on desktop, and in an `lg:hidden` block after the article on tablet/mobile. Do not re-add a right-hand column.
+- The sidebar is `sticky top-24` with `max-h-[calc(100vh-7rem)] overflow-y-auto` (class `sidebar-scroll`), so tall content scrolls inside it instead of being clipped on short screens.
+- TOC entries come from the rendered prose (`useLayoutEffect` over `h2, h3` in `proseRef`), not from parsing the body, so anchors always resolve. `extractHeadings` is only the pre-measurement fallback.
