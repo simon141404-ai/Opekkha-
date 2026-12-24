@@ -1,12 +1,12 @@
 {
-  "projectId": "project-f28a731a-1d9b-48bd-baf",
-  "appId": "1:178017909496:web:3b56dbd42ca69c48f9d90d",
-  "apiKey": "AIzaSyA-y-HIESB2AznPehCB2W4sdR9TfVJ7xnI",
-  "authDomain": "project-f28a731a-1d9b-48bd-baf.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-24b529ee-0208-4c3c-88f1-0f16b4ff6bc3",
-  "storageBucket": "project-f28a731a-1d9b-48bd-baf.firebasestorage.app",
-  "messagingSenderId": "178017909496",
-  "measurementId": "",
-  "oAuthClientId": "178017909496-hdu2nit53c2mjd8mcm22c01ncursj29m.apps.googleusercontent.com",
+  "projectId": "opekka1",
+  "appId": "1:227162965823:web:f12cde71894baf9ae3758a",
+  "apiKey": "AIzaSyCOc-iLraPgvhkMKHKjlsDDxuVS3nhLFc4",
+  "authDomain": "opekka1.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "opekka1.firebasestorage.app",
+  "messagingSenderId": "227162965823",
+  "measurementId": "G-CG42QFK14Y",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
