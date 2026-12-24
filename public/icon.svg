@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#286B4B"/>
-  <path d="M36 32h56v12H70v52H58V44H36z" fill="#FAF8F4" opacity="0.16"/>
-  <text x="64" y="84" font-family="Noto Serif Bengali, serif" font-size="68" font-weight="700" text-anchor="middle" fill="#FAF8F4">অ</text>
-  <circle cx="96" cy="34" r="7" fill="#D5A65A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="অপেক্ষা">
+  <rect width="128" height="128" rx="28" fill="#FAFAFA"/>
+  <svg x="4" y="4" width="120" height="120" viewBox="118 66 170 170" fill="none">
+    <path d="M214 76C166 76 132 114 132 156C132 198 168 228 212 226C244 224 268 202 274 176C262 198 238 212 210 212C174 212 148 186 148 152C148 116 174 86 214 76Z" fill="#0F4C4C"/>
+    <path d="M208 84C172 86 148 114 148 148C148 182 174 208 210 208C234 208 254 196 264 178C250 192 232 199 212 199C182 199 160 176 160 148C160 118 180 92 208 84Z" fill="#D4843E"/>
+    <path d="M134 156C146 162 162 174 166 192C152 184 138 172 134 156Z" fill="#0F4C4C"/>
+    <path d="M142 174C154 182 168 192 172 206C158 198 146 186 142 174Z" fill="#FAFAFA"/>
+    <rect x="173" y="96" width="54" height="6" rx="3" fill="#0F4C4C"/>
+    <rect x="173" y="182" width="54" height="6" rx="3" fill="#0F4C4C"/>
+    <path d="M178 102C178 122 194 132 194 142C194 152 178 162 178 182" stroke="#0F4C4C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M222 102C222 122 206 132 206 142C206 152 222 162 222 182" stroke="#0F4C4C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M170 112C170 126 184 134 184 142C184 150 170 158 170 172" stroke="#D4843E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M230 112C230 126 216 134 216 142C216 150 230 158 230 172" stroke="#D4843E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M183 116C192 113 208 119 217 116C215 126 205 133 200 137C195 133 185 126 183 116Z" fill="#0F4C4C"/>
+    <circle cx="200" cy="144" r="2.5" fill="#D4843E"/>
+    <path d="M182 180C185 168 195 162 200 162C205 162 215 168 218 180H182Z" fill="#0F4C4C"/>
+  </svg>
 </svg>

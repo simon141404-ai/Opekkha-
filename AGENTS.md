@@ -14,6 +14,14 @@ Firebase/Firestore, deployed on Vercel from `main`.
   `src/components`, `src/components/cms`, `src/utils`, `src/data` and `src/assets/images`
   layout. Uploading files flat breaks the build.
 
+## Brand mark and boot splash
+
+- `public/opekkha-mark.svg` is the canonical artwork: crescent + hourglass emblem above the অপেক্ষা calligraphy, with its own `<style>` block so the motion works even when the file is loaded through an `<img>`.
+- `<OpekkhaMark />` (`src/components/OpekkhaMark.tsx`) is the in-app entry point. `variant="emblem"` renders an inline SVG cropped to `118 66 170 170` — that is the crescent + hourglass only, and it stays legible from 24px to 96px, which is what the header (32px) and footer (36px) use. `variant="full"` just points at the shared SVG file so the lockup is never duplicated in the bundle.
+- The keyframes live in `src/index.css` under `okm-` prefixes (`.okm-crescent`, `.okm-sand-top`, `.okm-sand-bottom`, `.okm-drip`). They animate the crescent float, the sand columns and the falling grain. Everything is switched off under `prefers-reduced-motion: reduce`.
+- The boot splash lives in `index.html` (outside `#root`) so it paints before the bundle downloads. It reads the saved reading theme and sets `data-theme` before first paint, carries its own palette per theme, and `main.tsx` fades it out after React's first frame. A 12s failsafe removes it if the bundle never loads.
+- Icons: `public/icon.svg` (favicon) and the PWA PNGs are generated from the same emblem. Regenerate the PNGs by rendering the emblem at 192/512/180 with the plate colour `#FAFAFA`; the maskable variant keeps the art at 62% so Android's mask cannot clip it. Bump `SHELL_CACHE` in `public/sw.js` whenever these change.
+
 ## Routing (clean URLs)
 
 - There is no react-router here. `src/utils/routing.ts` maps `PageRoute` to a real path (`routeToPath`) and back (`parsePathToRoute`), and `App.tsx` drives it with the History API: `navigate()` calls `history.pushState`, a `popstate` listener re-parses `window.location.pathname`.

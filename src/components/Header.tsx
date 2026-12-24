@@ -16,6 +16,7 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { OpekkhaMark } from './OpekkhaMark';
 import { CategoryInfo, InAppNotification, PageRoute, UserProfile } from '../types';
 import { toBnNum } from '../utils/helpers';
 
@@ -126,12 +127,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
           className="flex items-center gap-2 whitespace-nowrap shrink-0"
           aria-label={siteName}
         >
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-md font-editorial text-lg font-bold"
-            style={{ backgroundColor: 'var(--primary)', color: 'var(--primary-ink)' }}
-          >
-            অ
-          </span>
+          <OpekkhaMark variant="emblem" size={32} title={siteName} className="shrink-0" />
           <span className="font-editorial text-xl font-bold tracking-tight" style={{ color: '#1E6B47' }}>
             {siteName}
           </span>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Rss } from 'lucide-react';
+import { OpekkhaMark } from './OpekkhaMark';
 import { PageRoute } from '../types';
 import { formatBengaliYear } from '../utils/helpers';
 import { PWAInstallButton } from './PWAHelpers';
@@ -38,12 +39,7 @@ export const Footer: React.FC<FooterProps> = React.memo(({
               className="flex items-center gap-2.5 text-left"
               aria-label={siteName}
             >
-              <span
-                className="flex h-9 w-9 items-center justify-center rounded-md font-editorial text-lg font-bold"
-                style={{ backgroundColor: '#1E6B47', color: '#ffffff' }}
-              >
-                অ
-              </span>
+              <OpekkhaMark variant="emblem" size={36} title={siteName} className="shrink-0" />
               <span
                 className="font-editorial text-2xl font-bold tracking-tight"
                 style={{ color: '#1E6B47' }}

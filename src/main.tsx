@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { OpekkhaMark } from './components/OpekkhaMark';
 import { migrateLegacyHashUrl } from './utils/routing';
 
 interface ErrorBoundaryState {
@@ -23,6 +24,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, Error
     if (this.state.hasError) {
       return (
         <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-4">
+          <OpekkhaMark variant="emblem" size={72} plate />
           <h1 className="text-2xl font-bold">দুঃখিত, একটি অপ্রত্যাশিত ত্রুটি ঘটেছে</h1>
           <p className="text-sm opacity-75">অনুগ্রহ করে পৃষ্ঠাটি পুনরায় লোড করুন।</p>
           <button
@@ -49,6 +51,17 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </React.StrictMode>
 );
+
+// Hand over from the HTML boot splash once React has painted its first frame.
+const bootSplash = document.getElementById('opekkha-boot');
+if (bootSplash) {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      bootSplash.classList.add('okb-out');
+      window.setTimeout(() => bootSplash.remove(), 600);
+    });
+  });
+}
 
 if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   window.addEventListener('load', () => {

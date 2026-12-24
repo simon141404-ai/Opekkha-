@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'opekkha-shell-v1';
+const SHELL_CACHE = 'opekkha-shell-v2';
 const FONT_CACHE = 'opekkha-fonts-v1';
 const ARTICLE_CACHE = 'opekkha-articles-v1';
 
@@ -7,6 +7,7 @@ const SHELL_ASSETS = [
   '/index.html',
   '/manifest.webmanifest',
   '/icon.svg',
+  '/opekkha-mark.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png',

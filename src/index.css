@@ -899,3 +899,128 @@ main article p.line-clamp-3 {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
+
+/* ---------------------------------------------------------------
+   Opekkha mark: crescent + hourglass motion
+   Shared by the header/footer badge and any in-app use of
+   <OpekkhaMark />. Keyframes are prefixed so they cannot clash with
+   the copy embedded in public/opekkha-mark.svg.
+   --------------------------------------------------------------- */
+
+@keyframes okmFloatCrescent {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+}
+
+@keyframes okmSandDrip {
+  0% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(18px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(22px);
+    opacity: 0;
+  }
+}
+
+@keyframes okmSandTopShrink {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.65);
+  }
+}
+
+@keyframes okmSandBottomGrow {
+  0%,
+  100% {
+    transform: scaleY(0.75);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes okmTextReveal {
+  0% {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes okmFlourishWave {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: 18;
+  }
+}
+
+@keyframes okmSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.okm-crescent {
+  transform-origin: 200px 145px;
+  animation: okmFloatCrescent 3.2s ease-in-out infinite;
+}
+
+.okm-sand-top {
+  transform-origin: 200px 134px;
+  animation: okmSandTopShrink 3.2s ease-in-out infinite;
+}
+
+.okm-sand-bottom {
+  transform-origin: 200px 180px;
+  animation: okmSandBottomGrow 3.2s ease-in-out infinite;
+}
+
+.okm-drip {
+  animation: okmSandDrip 1.4s ease-in infinite;
+}
+
+.okm-calligraphy {
+  animation: okmTextReveal 3.2s ease-in-out infinite;
+}
+
+.okm-flourish {
+  stroke-dasharray: 120;
+  animation: okmFlourishWave 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .okm-crescent,
+  .okm-sand-top,
+  .okm-sand-bottom,
+  .okm-drip,
+  .okm-calligraphy,
+  .okm-flourish {
+    animation: none;
+  }
+}
