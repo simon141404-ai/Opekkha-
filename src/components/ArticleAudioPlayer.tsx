@@ -11,6 +11,7 @@ import {
   Share2,
 } from 'lucide-react';
 import { toBnNum } from '../utils/helpers';
+import { detectLanguage, languageEnglishName, languageLabel, loadVoices, rankVoices } from '../utils/ttsVoice';
 
 const WORDS_PER_MINUTE = 130;
 const SKIP_SECONDS = 15;
@@ -18,6 +19,18 @@ const RATES = [1, 1.25, 1.5, 2];
 const CHUNK_CHARS = 170;
 
 type PlayerStatus = 'idle' | 'playing' | 'paused' | 'ended';
+type Engine = 'native' | 'server';
+
+/** Dropdown value that forces the server proxy instead of a local voice. */
+const SERVER_VOICE = '__server__';
+
+/** Zero-length WAV used to unlock <audio> playback inside the first tap (iOS). */
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+
+function hasSpeech(): boolean {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+}
 
 const FALLBACK_THUMB = `data:image/svg+xml;utf8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">' +
@@ -130,8 +143,6 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
   onCycleFontSize,
   onNotify,
 }) => {
-  const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
-
   const chunks = useMemo(() => {
     const blocks = extractSpeakableBlocks(body);
     return chunkBlocks([title, subtitle || '', ...blocks].filter(Boolean));
@@ -147,20 +158,33 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
     return { total: Math.max(1, acc), starts: offsets };
   }, [chunks]);
 
+  const language = useMemo(
+    () => detectLanguage([title, subtitle || '', body].filter(Boolean).join('\n')),
+    [title, subtitle, body]
+  );
+
   const [status, setStatus] = useState<PlayerStatus>('idle');
   const [position, setPosition] = useState(0);
   const [rate, setRate] = useState(1);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
   const [voiceURI, setVoiceURI] = useState('');
   const [sleepMinutes, setSleepMinutes] = useState<number | null>(null);
   const [sleepAtEnd, setSleepAtEnd] = useState(false);
   const [sleepLeft, setSleepLeft] = useState(0);
   const [thumbSrc, setThumbSrc] = useState(image || FALLBACK_THUMB);
 
+  const ranked = useMemo(() => rankVoices(voices, language), [voices, language]);
+  const selectedVoice = useMemo(
+    () => voices.find((voice) => voice.voiceURI === voiceURI) || null,
+    [voices, voiceURI]
+  );
+  // No local voice object means the server proxy reads the article instead.
+  const engine: Engine = selectedVoice ? 'native' : 'server';
+
   const statusRef = useRef<PlayerStatus>('idle');
   const positionRef = useRef(0);
   const rateRef = useRef(1);
-  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const chunksRef = useRef(chunks);
   const startsRef = useRef(starts);
   const totalRef = useRef(total);
@@ -168,11 +192,23 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
   const resumeRef = useRef(false);
   const sleepAtEndRef = useRef(false);
   const startedRef = useRef(false);
+  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
+  const engineRef = useRef<Engine>('native');
+  const languageRef = useRef(language);
+  const pickedRef = useRef(false);
+  const serverFailRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUnlockedRef = useRef(false);
+  const cacheRef = useRef(new Map<string, string>());
+  const inflightRef = useRef(new Map<string, Promise<string>>());
 
   chunksRef.current = chunks;
   startsRef.current = starts;
   totalRef.current = total;
   sleepAtEndRef.current = sleepAtEnd;
+  voiceRef.current = selectedVoice;
+  engineRef.current = engine;
+  languageRef.current = language;
 
   const setStatusSafe = useCallback((next: PlayerStatus) => {
     statusRef.current = next;
@@ -180,15 +216,34 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
   }, []);
 
   const cancelSpeech = useCallback(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    if (hasSpeech()) window.speechSynthesis.cancel();
+  }, []);
+
+  const stopAudio = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.onended = null;
+    audio.ontimeupdate = null;
+    audio.onloadedmetadata = null;
+    audio.onerror = null;
+    try {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    } catch {
+      // detached media elements throw on teardown; nothing to recover
     }
   }, []);
+
+  const stopEngines = useCallback(() => {
+    cancelSpeech();
+    stopAudio();
+  }, [cancelSpeech, stopAudio]);
 
   const finish = useCallback(() => {
     genRef.current += 1;
     resumeRef.current = false;
-    cancelSpeech();
+    stopEngines();
     positionRef.current = totalRef.current;
     setPosition(totalRef.current);
     setStatusSafe('ended');
@@ -196,7 +251,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
       setSleepAtEnd(false);
       onNotify?.('প্রবন্ধ শেষ — স্লিপ টাইমার পাঠ থামিয়েছে');
     }
-  }, [cancelSpeech, onNotify, setStatusSafe]);
+  }, [onNotify, setStatusSafe, stopEngines]);
 
   const findChunkAt = useCallback((seconds: number) => {
     const list = startsRef.current;
@@ -208,17 +263,128 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
     return index;
   }, []);
 
-  const startChunk = useCallback(
-    (index: number, gen: number) => {
+  /** Server audio for one chunk, cached per language so replays are instant. */
+  const chunkAudioUrl = useCallback((index: number): Promise<string> => {
+    const list = chunksRef.current;
+    if (index < 0 || index >= list.length) return Promise.reject(new Error('chunk_out_of_range'));
+    const key = `${languageRef.current.code}#${index}`;
+    const cached = cacheRef.current.get(key);
+    if (cached) return Promise.resolve(cached);
+    const pending = inflightRef.current.get(key);
+    if (pending) return pending;
+
+    const request = fetch(
+      `/api/tts?lang=${encodeURIComponent(languageRef.current.code)}&text=${encodeURIComponent(list[index])}`
+    )
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`tts_${response.status}`);
+        const blob = await response.blob();
+        if (blob.size < 256) throw new Error('tts_empty');
+        const url = URL.createObjectURL(blob);
+        cacheRef.current.set(key, url);
+        return url;
+      })
+      .finally(() => {
+        inflightRef.current.delete(key);
+      });
+
+    inflightRef.current.set(key, request);
+    return request;
+  }, []);
+
+  const failServer = useCallback(() => {
+    genRef.current += 1;
+    resumeRef.current = false;
+    stopEngines();
+    setStatusSafe('paused');
+    if (!serverFailRef.current) {
+      serverFailRef.current = true;
+      onNotify?.('সার্ভার ভয়েস পাওয়া যাচ্ছে না — ইন্টারনেট সংযোগ দেখুন');
+    }
+  }, [onNotify, setStatusSafe, stopEngines]);
+
+  const snapPosition = useCallback((seconds: number) => {
+    if (seconds > positionRef.current) {
+      positionRef.current = seconds;
+      setPosition(seconds);
+    }
+  }, []);
+
+  const startServerChunk = useCallback(
+    (index: number, gen: number, offset: number): void => {
       if (gen !== genRef.current) return;
       if (index >= chunksRef.current.length) {
         finish();
         return;
       }
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      void chunkAudioUrl(index)
+        .then((url) => {
+          if (gen !== genRef.current) return;
+          audio.onended = () => {
+            if (gen !== genRef.current) return;
+            const next = index + 1;
+            if (next >= chunksRef.current.length) {
+              finish();
+              return;
+            }
+            snapPosition(startsRef.current[next] || 0);
+            startServerChunk(next, gen, 0);
+          };
+          audio.onloadedmetadata = () => {
+            if (gen !== genRef.current || offset <= 0.05) return;
+            try {
+              const duration = Number.isFinite(audio.duration) ? audio.duration : offset;
+              audio.currentTime = Math.max(0, Math.min(offset, duration - 0.15));
+            } catch {
+              // seeking before metadata is harmless
+            }
+          };
+          audio.ontimeupdate = () => {
+            if (gen !== genRef.current) return;
+            const chunkStart = startsRef.current[index] || 0;
+            const next = chunkStart + (audio.currentTime || 0);
+            if (next >= positionRef.current - 0.4) {
+              positionRef.current = next;
+              setPosition(next);
+            }
+          };
+          audio.onerror = () => {
+            if (gen === genRef.current) failServer();
+          };
+          audio.src = url;
+          audio.playbackRate = rateRef.current;
+          void audio.play().catch(() => {
+            if (gen === genRef.current) failServer();
+          });
+          // Warm the next chunk so playback does not stall between sentences.
+          void chunkAudioUrl(index + 1).catch(() => {});
+        })
+        .catch(() => {
+          if (gen === genRef.current) failServer();
+        });
+    },
+    [chunkAudioUrl, failServer, finish, snapPosition]
+  );
+
+  const startSpeechChunk = useCallback(
+    (index: number, gen: number): void => {
+      if (gen !== genRef.current) return;
+      if (index >= chunksRef.current.length) {
+        finish();
+        return;
+      }
+      if (!hasSpeech()) {
+        failServer();
+        return;
+      }
       const synth = window.speechSynthesis;
       const utterance = new SpeechSynthesisUtterance(chunksRef.current[index]);
       const voice = voiceRef.current;
-      utterance.lang = voice?.lang || 'bn-BD';
+      // Always state the detected language, even when no matching voice exists.
+      utterance.lang = voice?.lang || languageRef.current.code;
       if (voice) utterance.voice = voice;
       utterance.rate = rateRef.current;
       utterance.pitch = 1;
@@ -231,12 +397,8 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
           finish();
           return;
         }
-        const nextStart = startsRef.current[next];
-        if (typeof nextStart === 'number' && nextStart > positionRef.current + 4) {
-          positionRef.current = nextStart;
-          setPosition(nextStart);
-        }
-        startChunk(next, gen);
+        snapPosition(startsRef.current[next] || 0);
+        startSpeechChunk(next, gen);
       };
 
       utterance.onstart = () => {
@@ -247,13 +409,13 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
         if (gen !== genRef.current) return;
         const reason = (event as SpeechSynthesisErrorEvent).error;
         if (reason === 'interrupted' || reason === 'canceled') return;
-        // Nothing was spoken: the browser has no usable voice. Stop instead of
-        // racing through every chunk in a single tick.
+        // Nothing was spoken: this device has no usable voice for the language.
         if (!startedRef.current) {
           genRef.current += 1;
           resumeRef.current = false;
           setStatusSafe('paused');
-          onNotify?.('এই ব্রাউজারে ভয়েস চালু করা যায়নি — অন্য ব্রাউজারে চেষ্টা করুন');
+          if (!pickedRef.current) setVoiceURI(SERVER_VOICE);
+          onNotify?.('এই ভয়েসে পড়া যাচ্ছে না — সার্ভার ভয়েস চালু করা হচ্ছে');
           return;
         }
         advance();
@@ -264,41 +426,75 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
         if (gen === genRef.current) synth.speak(utterance);
       }, 0);
     },
-    [finish, onNotify, setStatusSafe]
+    [failServer, finish, onNotify, setStatusSafe, snapPosition]
   );
 
-  const startFromTime = useCallback(
+  const startAt = useCallback(
     (seconds: number) => {
       genRef.current += 1;
       const gen = genRef.current;
       resumeRef.current = false;
-      cancelSpeech();
-      startChunk(findChunkAt(seconds), gen);
+      serverFailRef.current = false;
+      stopEngines();
+      const index = findChunkAt(seconds);
+      if (engineRef.current === 'server') {
+        startServerChunk(index, gen, seconds - (startsRef.current[index] || 0));
+      } else {
+        startSpeechChunk(index, gen);
+      }
     },
-    [cancelSpeech, findChunkAt, startChunk]
+    [findChunkAt, startServerChunk, startSpeechChunk, stopEngines]
   );
 
   const pause = useCallback(() => {
     if (statusRef.current !== 'playing') return;
-    if (supported) window.speechSynthesis.pause();
-    resumeRef.current = true;
+    if (engineRef.current === 'native' && hasSpeech()) {
+      window.speechSynthesis.pause();
+      resumeRef.current = true;
+    } else {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) audio.pause();
+      resumeRef.current = false;
+    }
     setStatusSafe('paused');
-  }, [setStatusSafe, supported]);
+  }, [setStatusSafe]);
 
   const play = useCallback(() => {
-    if (statusRef.current === 'playing' || !supported) return;
+    if (statusRef.current === 'playing') return;
+    // iOS only allows later programmatic playback on an element unlocked by a tap.
+    const audio = audioRef.current;
+    if (audio && !audioUnlockedRef.current) {
+      audioUnlockedRef.current = true;
+      try {
+        audio.src = SILENT_WAV;
+        // Never pause real audio if the chunk URL landed first.
+        void audio.play()
+          .then(() => {
+            if (audio.getAttribute('src') === SILENT_WAV) audio.pause();
+          })
+          .catch(() => {});
+      } catch {
+        // unlocking is best-effort
+      }
+    }
     if (positionRef.current >= totalRef.current - 0.4) {
       positionRef.current = 0;
       setPosition(0);
     }
     setStatusSafe('playing');
-    if (resumeRef.current && window.speechSynthesis.paused) {
+    if (engineRef.current === 'native' && hasSpeech() && resumeRef.current && window.speechSynthesis.paused) {
       window.speechSynthesis.resume();
       resumeRef.current = false;
       return;
     }
-    startFromTime(positionRef.current);
-  }, [setStatusSafe, startFromTime, supported]);
+    if (engineRef.current === 'server') {
+      if (audio && audio.getAttribute('src') && audio.paused && audio.currentTime > 0.05) {
+        void audio.play().catch(() => startAt(positionRef.current));
+        return;
+      }
+    }
+    startAt(positionRef.current);
+  }, [setStatusSafe, startAt]);
 
   const togglePlay = useCallback(() => {
     if (statusRef.current === 'playing') pause();
@@ -311,10 +507,14 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
       positionRef.current = clamped;
       setPosition(clamped);
       resumeRef.current = false;
-      if (statusRef.current === 'playing') startFromTime(clamped);
-      else if (statusRef.current === 'ended') setStatusSafe('paused');
+      if (statusRef.current === 'playing') {
+        startAt(clamped);
+      } else {
+        stopEngines();
+        if (statusRef.current === 'ended') setStatusSafe('paused');
+      }
     },
-    [setStatusSafe, startFromTime]
+    [setStatusSafe, startAt, stopEngines]
   );
 
   const skip = useCallback((delta: number) => seekTo(positionRef.current + delta), [seekTo]);
@@ -323,15 +523,73 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
     (next: number) => {
       rateRef.current = next;
       setRate(next);
-      if (statusRef.current === 'playing') startFromTime(positionRef.current);
+      if (statusRef.current !== 'playing') return;
+      if (engineRef.current === 'native') startAt(positionRef.current);
+      else if (audioRef.current) audioRef.current.playbackRate = next;
     },
-    [startFromTime]
+    [startAt]
   );
 
-  // Advance the clock while speaking so the seek bar and Bangla timers stay live.
+  const applyVoice = useCallback(
+    (uri: string) => {
+      const next = voices.find((voice) => voice.voiceURI === uri) || null;
+      voiceRef.current = next;
+      engineRef.current = next ? 'native' : 'server';
+      setVoiceURI(uri);
+      if (statusRef.current === 'playing') startAt(positionRef.current);
+    },
+    [startAt, voices]
+  );
+
+  const selectVoice = useCallback(
+    (uri: string) => {
+      pickedRef.current = true;
+      applyVoice(uri);
+    },
+    [applyVoice]
+  );
+
+  // Voices load asynchronously (Chrome) or never (some Linux/Firefox builds).
+  useEffect(() => {
+    let alive = true;
+    const synth = hasSpeech() ? window.speechSynthesis : null;
+
+    const apply = (list: SpeechSynthesisVoice[]) => {
+      if (!alive) return;
+      setVoices(list);
+      setVoicesLoaded(true);
+    };
+
+    void loadVoices().then(apply);
+
+    const onVoicesChanged = () => {
+      if (!synth) return;
+      const list = synth.getVoices() || [];
+      if (list.length > 0) apply(list);
+    };
+    synth?.addEventListener?.('voiceschanged', onVoicesChanged);
+
+    return () => {
+      alive = false;
+      synth?.removeEventListener?.('voiceschanged', onVoicesChanged);
+    };
+  }, []);
+
+  // Pick the best voice for the detected language until the user chooses one.
+  useEffect(() => {
+    if (!voicesLoaded) return;
+    if (voiceURI === SERVER_VOICE) return;
+    if (voiceURI && voices.some((voice) => voice.voiceURI === voiceURI)) return;
+    const best = rankVoices(voices, language).best;
+    setVoiceURI(best ? best.voiceURI : SERVER_VOICE);
+  }, [voices, voicesLoaded, language, voiceURI]);
+
+  // Advance the clock while the native voice speaks; server audio reports its
+  // own position through `timeupdate`.
   useEffect(() => {
     if (status !== 'playing') return;
     const id = window.setInterval(() => {
+      if (engineRef.current !== 'native') return;
       const next = positionRef.current + 0.25 * rateRef.current;
       if (next >= totalRef.current) {
         positionRef.current = totalRef.current;
@@ -346,32 +604,6 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
     }, 250);
     return () => window.clearInterval(id);
   }, [status, finish]);
-
-  // Voices arrive asynchronously in Chrome, so poll a few times after mount.
-  useEffect(() => {
-    if (!supported) return;
-    const synth = window.speechSynthesis;
-    const load = () => {
-      const bangla = synth
-        .getVoices()
-        .filter((voice) => /^bn/i.test(voice.lang) || /bengali|bangla/i.test(voice.name));
-      setVoices(bangla);
-      if (bangla.length > 0) {
-        const current = bangla.find((voice) => voice.voiceURI === voiceRef.current?.voiceURI);
-        if (!current) {
-          voiceRef.current = bangla[0];
-          setVoiceURI(bangla[0].voiceURI);
-        }
-      }
-    };
-    load();
-    synth.addEventListener('voiceschanged', load);
-    const timers = [window.setTimeout(load, 350), window.setTimeout(load, 1200)];
-    return () => {
-      synth.removeEventListener('voiceschanged', load);
-      timers.forEach((timer) => window.clearTimeout(timer));
-    };
-  }, [supported]);
 
   // Sleep timer: minutes countdown.
   useEffect(() => {
@@ -398,21 +630,29 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
   useEffect(() => {
     genRef.current += 1;
     resumeRef.current = false;
-    cancelSpeech();
+    pickedRef.current = false;
+    serverFailRef.current = false;
+    stopEngines();
+    cacheRef.current.forEach((url) => URL.revokeObjectURL(url));
+    cacheRef.current.clear();
+    inflightRef.current.clear();
     positionRef.current = 0;
     setPosition(0);
     setStatusSafe('idle');
+    setVoiceURI('');
     setSleepMinutes(null);
     setSleepAtEnd(false);
     setThumbSrc(image || FALLBACK_THUMB);
-  }, [articleId, image, cancelSpeech, setStatusSafe]);
+  }, [articleId, image, setStatusSafe, stopEngines]);
 
   useEffect(
     () => () => {
       genRef.current += 1;
-      cancelSpeech();
+      stopEngines();
+      cacheRef.current.forEach((url) => URL.revokeObjectURL(url));
+      cacheRef.current.clear();
     },
-    [cancelSpeech]
+    [stopEngines]
   );
 
   // The header "শুনুন" button cancels every utterance; reflect that here.
@@ -421,19 +661,13 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
       if (statusRef.current === 'playing') {
         genRef.current += 1;
         resumeRef.current = false;
+        stopEngines();
         setStatusSafe('paused');
       }
     };
     window.addEventListener('opekkha:tts-reset', onExternalReset);
     return () => window.removeEventListener('opekkha:tts-reset', onExternalReset);
-  }, [setStatusSafe]);
-
-  const selectVoice = (uri: string) => {
-    const picked = voices.find((voice) => voice.voiceURI === uri) || null;
-    voiceRef.current = picked;
-    setVoiceURI(uri);
-    if (statusRef.current === 'playing') startFromTime(positionRef.current);
-  };
+  }, [setStatusSafe, stopEngines]);
 
   const progressPct = Math.min(100, Math.max(0, (position / Math.max(1, total)) * 100));
   const statusLabel =
@@ -472,8 +706,11 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
           <span
             className="text-[10px] font-semibold uppercase tracking-[0.12em]"
             style={{ color: 'var(--text-muted)' }}
+            data-tts-lang={language.code}
+            data-tts-engine={engine}
+            title={`${languageEnglishName(language.code)} · ${engine === 'server' ? 'server voice' : 'device voice'}`}
           >
-            অডিও রিডার
+            অডিও রিডার · {language.label}
           </span>
         </div>
 
@@ -541,7 +778,7 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
             title={status === 'playing' ? 'বিরতি দিন' : 'পড়ে শোনান'}
             className="flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition-transform hover:scale-105 disabled:opacity-60"
             style={{ backgroundColor: 'var(--primary)', color: 'var(--primary-ink)' }}
-            disabled={!supported}
+            disabled={chunks.length === 0}
           >
             {status === 'playing' ? (
               <Pause className="h-5 w-5" fill="currentColor" />
@@ -635,28 +872,41 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
         </div>
 
         <div className="mt-3">
-          <p className="mb-1.5 text-[10px] font-semibold" style={{ color: 'var(--text-muted)' }}>
-            ভয়েস
+          <p className="mb-1.5 flex items-center justify-between text-[10px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+            <span>ভয়েস</span>
+            <span className="font-medium normal-case tracking-normal">{language.label}</span>
           </p>
           <div className="relative">
             <select
-              value={voiceURI}
+              value={voiceURI || ranked.best?.voiceURI || SERVER_VOICE}
               onChange={(event) => selectVoice(event.target.value)}
-              disabled={voices.length === 0}
               aria-label="ভয়েস নির্বাচন"
-              className="w-full appearance-none rounded-lg border py-1.5 pl-2.5 pr-7 text-[11px] disabled:opacity-70"
+              className="w-full appearance-none rounded-lg border py-1.5 pl-2.5 pr-7 text-[11px]"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border)',
                 color: 'var(--text)',
               }}
             >
-              {voices.length === 0 && <option value="">বাংলা ভয়েস পাওয়া যায়নি</option>}
-              {voices.map((voice) => (
-                <option key={voice.voiceURI} value={voice.voiceURI}>
-                  {voice.name} ({voice.lang})
-                </option>
-              ))}
+              <option value={SERVER_VOICE}>সার্ভার ভয়েস — যেকোনো ভাষা</option>
+              {ranked.matching.length > 0 && (
+                <optgroup label={`${language.label} ভয়েস`}>
+                  {ranked.matching.map((voice) => (
+                    <option key={voice.voiceURI} value={voice.voiceURI}>
+                      {voice.name} ({voice.lang})
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {ranked.others.length > 0 && (
+                <optgroup label="অন্যান্য ভাষা">
+                  {ranked.others.map((voice) => (
+                    <option key={voice.voiceURI} value={voice.voiceURI}>
+                      {voice.name} ({voice.lang})
+                    </option>
+                  ))}
+                </optgroup>
+              )}
             </select>
             <ChevronDown
               className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
@@ -664,12 +914,16 @@ export const ArticleAudioPlayer: React.FC<ArticleAudioPlayerProps> = ({
             />
           </div>
           <p className="mt-1.5 text-[10px] leading-snug" style={{ color: 'var(--text-muted)' }}>
-            {voices.length > 0
-              ? 'নির্বাচিত বাংলা ভয়েসে লেখাটি পড়ে শোনানো হবে।'
-              : 'এই ব্রাউজারে বাংলা ভয়েস নেই — ডিফল্ট ভয়েসে পড়া হবে। Chrome বা Edge-এ বাংলা ভয়েস যোগ করলে আরও স্পষ্ট শোনাবে।'}
+            {engine === 'server'
+              ? ranked.matching.length > 0
+                ? `${language.label} ভয়েস সার্ভার থেকে পড়া হচ্ছে। ডিভাইসের ভয়েস বেছে নিলে ইন্টারনেট ছাড়াই চলবে।`
+                : `এই ডিভাইসে ${language.label} ভয়েস নেই — সার্ভার ভয়েসে পড়া হচ্ছে।`
+              : `${language.label} ভয়েসে পড়া হচ্ছে: ${selectedVoice?.name || ''}`}
           </p>
         </div>
       </div>
+
+      <audio ref={audioRef} preload="auto" playsInline className="hidden" aria-hidden="true" />
 
       <div
         className="mt-3 grid grid-cols-4 gap-1.5 rounded-xl border p-2"

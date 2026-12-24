@@ -6,6 +6,7 @@ import type { Request, Response, NextFunction } from 'express';
 import cookieParser from 'cookie-parser';
 import nodemailer from 'nodemailer';
 import { createServer as createViteServer } from 'vite';
+import { handleTts } from './api/_lib/tts.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -497,6 +498,11 @@ async function startServer() {
   app.post('/api/auth/logout', checkCsrf, (req, res) => {
     clearSessionCookie(req, res);
     res.json({ ok: true });
+  });
+
+  // Article reader fallback voice: same handler Vercel runs from api/tts.ts
+  app.get('/api/tts', (req, res) => {
+    void handleTts(req, res);
   });
 
   // Periodically purge expired OTP records and IP rate-limit windows

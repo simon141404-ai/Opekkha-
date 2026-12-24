@@ -28,6 +28,19 @@ Firebase/Firestore, deployed on Vercel from `main`.
 - The timeline is the source of truth for the slider; utterance `onend` only snaps the clock forward and finishes the article. Errors that fire before `onstart` mean the browser has no usable voice — the player pauses and shows a toast instead of racing to the end.
 - `speakBengali`/`stopSpeaking` in `utils/audioSynth.ts` dispatch `opekkha:tts-reset`; the player listens so the header "শুনুন" button and the reader never speak over each other.
 
+### Language detection and voices
+
+- `src/utils/ttsVoice.ts` owns detection: it counts letters per Unicode script and returns a BCP-47 tag (`bn-BD`, `en-US`, `hi-IN`, `ar-SA`, …). Latin text is treated as `en-US`, and empty or digit-only text falls back to `bn-BD`.
+- `loadVoices()` resolves on the first non-empty `getVoices()`, the `voiceschanged` event, or a 300 ms poll that gives up after 5 s — Chrome, Android and Firefox all need a different one of those.
+- `rankVoices()` puts exact locale matches first, then same-language regions, then voices whose name names the language; the dropdown shows matching voices in one `optgroup` and everything else under "অন্যান্য ভাষা". The player always sets both `utterance.lang` (detected tag) and `utterance.voice`.
+
+### Server voice fallback (`/api/tts`)
+
+- When the device has no voice for the detected language — or the user picks "সার্ভার ভয়েস" — the reader fetches each chunk from `api/tts.ts` (Google Translate's public read-aloud endpoint, no API key) and plays it through a hidden `<audio>` element. `server.ts` mounts the same handler for local dev.
+- That engine keeps every control working: Play/Pause drive `audio.play()/pause()`, the slider maps to a chunk plus `currentTime` offset, speed maps to `playbackRate`, sleep timers call the same `pause()`. Position comes from `timeupdate` instead of the word-count clock.
+- Chunks are capped at 190 characters (`MAX_TTS_CHARS`) because the upstream endpoint truncates longer text; responses are cached for a week, keyed by text + language.
+- If the endpoint fails the player pauses and shows "সার্ভার ভয়েস পাওয়া যাচ্ছে না" instead of pretending to play.
+
 ## Article reading layout
 
 - `ArticleView` uses a 3-column grid from `lg` up: sticky left tools + TOC (`220px`/`260px`), the article column (`max-w-3xl`, so the measure stays readable) and the sticky audio reader (`250px`/`290px`). Columns are pinned with `col-start`/`row-start`, not DOM order.
