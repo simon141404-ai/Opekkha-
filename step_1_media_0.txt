@@ -1,0 +1,1376 @@
+# একটি আধুনিক ও পূর্ণাঙ্গ বাংলা ডিজিটাল প্রকাশনা, সাহিত্য ও রিডিং প্ল্যাটফর্ম তৈরির প্রজেক্ট পরিকল্পনা
+
+## ১. প্রকল্পের পরিচিতি ও গবেষণার উদ্দেশ্য
+
+আমি একটি আধুনিক, উন্নত, ব্যবহারবান্ধব এবং সম্পূর্ণ কার্যকর বাংলা কনটেন্ট প্রকাশনা ও রিডিং প্ল্যাটফর্ম তৈরি করতে চাই। এই ওয়েবসাইট তৈরির জন্য দুটি ওয়েবসাইটকে প্রধান রেফারেন্স হিসেবে বিবেচনা করতে হবে।
+
+**প্রধান রেফারেন্স ওয়েবসাইট:**
+
+১. হয়তোবা (Hoytoba): https://hoytoba.com/
+
+২. চিন্তাপরাধ (Chintaporadh): https://chintaporadh.com/
+
+এই দুটি ওয়েবসাইটের ডিজাইন, হোমপেজ, নেভিগেশন, কনটেন্ট ব্যবস্থাপনা, লেখক প্রোফাইল, রিডার সেটিংস, ইউজার অ্যাকাউন্ট এবং অন্যান্য কার্যকারিতা বিস্তারিতভাবে বিশ্লেষণ করে একটি নতুন ওয়েবসাইট তৈরি করতে হবে।
+
+আমার উদ্দেশ্য কোনো একটি ওয়েবসাইটের হুবহু নকল তৈরি করা নয়। বরং উভয় ওয়েবসাইটের ভালো দিকগুলো একত্র করে আরও আধুনিক, সমৃদ্ধ, দ্রুতগতির এবং সুন্দর একটি নিজস্ব ডিজিটাল প্ল্যাটফর্ম তৈরি করা।
+
+### ১.১ হয়তোবা ওয়েবসাইট থেকে যে বৈশিষ্ট্যগুলো অনুসরণ করতে হবে
+
+হয়তোবার মূল বৈশিষ্ট্যগুলো হলো:
+
+- সুন্দর ও মিনিমালিস্ট হোমপেজ।
+- অডিওবুক ও মাল্টিমিডিয়া কনটেন্ট।
+- ধারাবাহিক অডিও ও লেখার সিরিজ।
+- দেওয়াল চিত্র ও ছড়ানো মুক্তা।
+- ইতিহাসের পাতা, রামাদান, প্যারেন্টিং ও কবিতা।
+- লেখক ও প্রকাশনীর আলাদা প্রোফাইল।
+- উন্নত Reader Settings।
+- বিভিন্ন বাংলা ফন্ট নির্বাচন।
+- Light ও Dark Theme।
+- Text Size ও Line Spacing পরিবর্তন।
+- ব্যক্তিগত প্রোফাইল ও অ্যাকাউন্ট ব্যবস্থা।
+- লেখা সংরক্ষণ বা Bookmark।
+- মন্তব্য ও মন্তব্যের উত্তর।
+- নিউজলেটার সাবস্ক্রিপশন।
+- বিভিন্ন কনটেন্টের আলাদা তালিকা।
+
+### ১.২ চিন্তাপরাধ ওয়েবসাইট থেকে যে বৈশিষ্ট্যগুলো অনুসরণ করতে হবে
+
+চিন্তাপরাধের প্রকাশনাকেন্দ্রিক কাঠামো থেকে নিচের বৈশিষ্ট্যগুলো অনুসরণ করতে হবে:
+
+- লেখাভিত্তিক পরিচ্ছন্ন হোমপেজ।
+- সর্বশেষ প্রকাশিত লেখা।
+- বিষয়ভিত্তিক ক্যাটাগরি।
+- লেখকদের আলাদা তালিকা।
+- বিস্তারিত লেখক প্রোফাইল।
+- লেখকের প্রকাশিত সব লেখার তালিকা।
+- ধারাবাহিক লেখা ও কনটেন্ট আর্কাইভ।
+- নিউজলেটার ব্যবস্থা।
+- Articles RSS।
+- সহজ ও পরিচ্ছন্ন নেভিগেশন।
+- পাঠকবান্ধব আর্টিকেল পেজ।
+
+### ১.৩ চূড়ান্ত ধারণা
+
+নতুন ওয়েবসাইটটি হবে একটি পূর্ণাঙ্গ বাংলা Digital Reading & Publishing Platform।
+
+এখানে পাঠক লেখা পড়তে, অডিও শুনতে, কবিতা উপভোগ করতে, ছোট ছোট শিক্ষণীয় বিষয় জানতে, পছন্দের লেখা সংরক্ষণ করতে এবং নিজের পড়ার অভিজ্ঞতা নিয়ন্ত্রণ করতে পারবেন।
+
+অন্যদিকে লেখক ও অ্যাডমিন একটি পূর্ণাঙ্গ ব্যবস্থাপনা প্যানেলের মাধ্যমে সব কনটেন্ট পরিচালনা করতে পারবেন।
+
+---
+
+## ২. Header ও Navigation Bar
+
+ওয়েবসাইটের প্রতিটি পেজের উপরে একটি সুন্দর, মিনিমাল, পরিচ্ছন্ন এবং ব্যবহারবান্ধব Header থাকবে।
+
+Header এমনভাবে ডিজাইন করতে হবে যেন ডেস্কটপে প্রয়োজনীয় মেনুগুলো সুন্দরভাবে সাজানো থাকে এবং মোবাইলে সহজে ব্যবহার করা যায়।
+
+### ২.১ Header-এর মেনুসমূহ
+
+**১. লোগো ও ব্র্যান্ড নাম**
+
+ওয়েবসাইটের নিজস্ব লোগো ও নাম থাকবে। লোগোতে ক্লিক করলে হোমপেজে ফিরে যাবে।
+
+**২. মূলপাতা**
+
+ওয়েবসাইটের হোমপেজে যাওয়ার লিংক।
+
+**৩. মিডিয়া**
+
+এখানে অডিওবুক, ইসলামিক লেকচার, পডকাস্ট, সীরাহ, সাহাবীদের জীবনী, ভিডিও এবং অন্যান্য মাল্টিমিডিয়া কনটেন্ট থাকবে।
+
+**৪. দেওয়াল চিত্র**
+
+ছোট ছোট উক্তি, বাণী, শিক্ষণীয় কথা, কবিতার লাইন এবং ছবিযুক্ত পোস্টের সংগ্রহ।
+
+**৫. ইতিহাসের পাতা**
+
+ইসলামিক ইতিহাস, ঐতিহাসিক ব্যক্তিত্ব, গুরুত্বপূর্ণ ঘটনা এবং মুসলিম সভ্যতা নিয়ে লেখা।
+
+**৬. ছড়ানো মুক্তা**
+
+বই, লেকচার ও বিভিন্ন লেখা থেকে নির্বাচিত গুরুত্বপূর্ণ উদ্ধৃতি, শিক্ষণীয় নোট এবং অনুপ্রেরণামূলক কথা।
+
+**৭. রামাদান**
+
+রমজান সম্পর্কিত লেখা, প্রস্তুতি, আমল, দোয়া, সময়োপযোগী পরামর্শ ও বিশেষ কনটেন্ট।
+
+**৮. সিরিজ**
+
+পর্বভিত্তিক লেখা, অডিওবুক, লেকচার এবং ধারাবাহিক কনটেন্ট।
+
+**৯. প্যারেন্টিং**
+
+সন্তান লালন-পালন, পরিবার, শিশুদের মানসিক ও নৈতিক বিকাশ এবং পারিবারিক জীবন সম্পর্কিত লেখা।
+
+**১০. কবিতা**
+
+ইসলামিক, জীবনমুখী, সাহিত্যিক ও অনুপ্রেরণামূলক কবিতা।
+
+**১১. তালিকাসমূহ**
+
+একটি Dropdown Menu থাকবে, যেখানে অন্যান্য সব ক্যাটাগরি, লেখক, প্রকাশনা, জনপ্রিয় লেখা ও বিভিন্ন সংগ্রহের লিংক থাকবে।
+
+**১২. যোগাযোগ**
+
+ওয়েবসাইট কর্তৃপক্ষের সঙ্গে যোগাযোগ করার পেজ।
+
+**১৩. সার্চ আইকন**
+
+পুরো ওয়েবসাইটের লেখা, লেখক, ক্যাটাগরি, কবিতা, সিরিজ, অডিও ও অন্যান্য কনটেন্ট অনুসন্ধানের ব্যবস্থা।
+
+**১৪. Aa Reader Settings**
+
+পাঠক নিজের পছন্দ অনুযায়ী ফন্ট, ফন্ট সাইজ, লাইন স্পেসিং ও ব্যাকগ্রাউন্ড থিম পরিবর্তন করতে পারবেন।
+
+**১৫. Profile Icon**
+
+লগইন, রেজিস্ট্রেশন ও ইউজার প্রোফাইল পরিচালনার মেনু।
+
+### ২.২ Header-এর অতিরিক্ত বৈশিষ্ট্য
+
+- Sticky Header।
+- মোবাইলের জন্য Hamburger Menu।
+- Dropdown ও প্রয়োজন অনুযায়ী Mega Menu।
+- Active Menu Indicator।
+- Smooth Navigation।
+- সার্চ প্যানেল।
+- রিডার সেটিংস প্যানেল।
+- ইউজারের Login Status অনুযায়ী Profile Menu।
+
+---
+
+## ৩. Homepage — সম্পূর্ণ হোমপেজের ডিজাইন ও কাঠামো
+
+হোমপেজ হবে ওয়েবসাইটের সবচেয়ে গুরুত্বপূর্ণ অংশ।
+
+এখানে সব ধরনের কনটেন্ট আলাদা আলাদা সেকশনে সুন্দরভাবে উপস্থাপন করতে হবে।
+
+ডিজাইন হবে আধুনিক, মিনিমালিস্ট, পরিচ্ছন্ন এবং দীর্ঘ সময় ধরে পড়ার উপযোগী।
+
+### ৩.১ Hero Section / Featured Article
+
+হোমপেজের একদম উপরে একটি বড় Featured Article Section থাকবে।
+
+এটি দুই কলামে সাজানো হবে।
+
+**বাম পাশে:**
+
+- বড় Featured Image।
+- আকর্ষণীয় ও মানসম্মত ছবি।
+- ছবির সঠিক অনুপাত ও Responsive Display।
+
+**ডান পাশে:**
+
+- লেখার ক্যাটাগরি।
+- বড় শিরোনাম।
+- সংক্ষিপ্ত বিবরণ।
+- লেখকের নাম ও প্রোফাইল ছবি।
+- প্রকাশের তারিখ।
+- পড়তে কত মিনিট লাগবে।
+- মোট View সংখ্যা।
+- সবুজ রঙের Read Button।
+- Save Button।
+
+অ্যাডমিন প্যানেল থেকে যেকোনো লেখাকে Featured Article হিসেবে নির্ধারণ ও পরিবর্তন করা যাবে।
+
+### ৩.২ Latest Writing — সাম্প্রতিক লেখা
+
+হোমপেজে সর্বশেষ প্রকাশিত তিনটি আর্টিকেল দেখানো হবে।
+
+প্রতিটি আর্টিকেল কার্ডে থাকবে:
+
+- Featured Image।
+- ক্যাটাগরির নাম।
+- লেখার শিরোনাম।
+- লেখকের নাম।
+- প্রকাশের তারিখ।
+- পড়ার আনুমানিক সময়।
+- মোট ভিউ সংখ্যা।
+- Bookmark বা Save Button।
+
+সেকশনের ডান পাশে View All অপশন থাকবে।
+
+### ৩.৩ Collections / Audio Series
+
+এখানে চারটি নির্বাচিত অডিওবুক বা সিরিজের কার্ড থাকবে।
+
+উদাহরণ:
+
+- কুরআনের দু'আ।
+- সংকট ও উত্তরণ।
+- সীরাহ।
+- সাহাবীদের জীবনী।
+
+প্রতিটি কার্ডে থাকবে:
+
+- Square Cover Image।
+- সিরিজের নাম।
+- সংক্ষিপ্ত বিবরণ।
+- মোট পর্বের সংখ্যা।
+- Play Button।
+- সিরিজের বিস্তারিত পেজে যাওয়ার লিংক।
+
+প্রতিটি সিরিজের জন্য আলাদা বিস্তারিত পেজ থাকবে।
+
+### ৩.৪ ইতিহাসের পাতা
+
+এখানে ইসলামিক ইতিহাস ও ঐতিহাসিক বিষয় নিয়ে তিনটি নির্বাচিত আর্টিকেল দেখানো হবে।
+
+প্রতিটি কার্ডে ছবি, শিরোনাম, লেখকের নাম, পড়ার সময় এবং View সংখ্যা থাকবে।
+
+### ৩.৫ কবিতা
+
+এখানে তিনটি নির্বাচিত কবিতার কার্ড দেখানো হবে।
+
+কবিতার ডিজাইনে বড় ও সুন্দর বাংলা টাইপোগ্রাফি এবং স্বতন্ত্র লেআউট ব্যবহার করতে হবে।
+
+### ৩.৬ ছড়ানো মুক্তা
+
+এখানে তিনটি ছোট শিক্ষণীয় লেখা, গুরুত্বপূর্ণ উদ্ধৃতি কিংবা অনুপ্রেরণামূলক নোট দেখানো হবে।
+
+কনটেন্টগুলো এমনভাবে উপস্থাপন করতে হবে যেন পাঠক দ্রুত পড়তে ও শেয়ার করতে পারেন।
+
+### ৩.৭ দেওয়াল চিত্র
+
+এখানে চারটি গ্রাফিক্স বা ছবিযুক্ত পোস্ট দেখানো হবে।
+
+উদাহরণ:
+
+- অনুপ্রেরণামূলক উক্তি।
+- ইসলামিক বাণী।
+- কবিতার পোস্টার।
+- কমিক স্ট্রিপ।
+- শিক্ষণীয় ছবি।
+
+প্রতিটি কার্ডে থাকবে:
+
+- ছবির প্রিভিউ।
+- Save Button।
+- Download Button।
+- Share Button।
+
+### ৩.৮ Writers — লেখক তালিকা
+
+হোমপেজে দুই সারিতে লেখক ও প্রকাশনীর কার্ড দেখানো হবে।
+
+উদাহরণ:
+
+- Bookmark Publication।
+- Asif Adnan।
+- hoytoba।
+- Muslim Safe Space।
+- Bujhtesina Bishoyta।
+- Jubaer Hossain।
+
+প্রতিটি কার্ডে থাকবে:
+
+- Profile Picture।
+- লেখক বা প্রতিষ্ঠানের নাম।
+- সংক্ষিপ্ত পরিচিতি।
+- মোট প্রকাশিত লেখার সংখ্যা।
+- লেখকের প্রোফাইলে যাওয়ার লিংক।
+
+ডান পাশে See All অপশন থাকবে।
+
+### ৩.৯ Newsletter Subscription
+
+ওয়েবসাইটে নতুন লেখা প্রকাশিত হলে পাঠক যেন ইমেইলে আপডেট পান, সেই ব্যবস্থা থাকবে।
+
+ফিচার:
+
+- Email Input।
+- Subscribe Button।
+- Subscription Status।
+- Unsubscribe।
+- Manage Subscription।
+- Email Verification।
+- Newsletter Preferences।
+
+ইতোমধ্যে সাবস্ক্রাইব করা থাকলে Subscribe-এর পরিবর্তে বর্তমান স্ট্যাটাস ও Manage অপশন দেখাবে।
+
+### ৩.১০ Footer
+
+ওয়েবসাইটের একদম নিচে একটি পরিষ্কার Footer থাকবে।
+
+**বাম পাশে:**
+
+- লোগো।
+- ওয়েবসাইটের নাম।
+- সংক্ষিপ্ত পরিচিতি।
+- Copyright Information।
+
+**ডান পাশে:**
+
+- Contact Us।
+- About Us।
+- Terms & Conditions।
+- Privacy Policy।
+- Facebook।
+- অন্যান্য Social Media Link।
+- Articles RSS।
+- Audio RSS।
+
+---
+
+## ৪. Reader Settings (Aa) — উন্নত রিডার অভিজ্ঞতা
+
+এটি ওয়েবসাইটের অত্যন্ত গুরুত্বপূর্ণ একটি ফিচার।
+
+পাঠক যেন নিজের চোখের আরাম ও পছন্দ অনুযায়ী সম্পূর্ণ পড়ার পরিবেশ পরিবর্তন করতে পারেন, সে ব্যবস্থা রাখতে হবে।
+
+### ৪.১ Theme Settings
+
+দুটি প্রধান থিম থাকবে।
+
+**Light Theme — ছয়টি বিকল্প**
+
+| থিম | ব্যাকগ্রাউন্ডের ধরন |
+|---|---|
+| Paper | হালকা কাগজের রং |
+| Sepia | পুরোনো বইয়ের মতো উষ্ণ রং |
+| Mint | হালকা সবুজ |
+| Sky | হালকা নীল |
+| Clay | উষ্ণ মাটির রং |
+| Bright | পরিষ্কার সাদা |
+
+**Dark Theme — সাতটি বিকল্প**
+
+| থিম | ব্যাকগ্রাউন্ডের ধরন |
+|---|---|
+| Dark Blue | গাঢ় নীল |
+| Ink | কালির মতো কালো |
+| Charcoal | গাঢ় ধূসর |
+| Forest | গাঢ় সবুজ |
+| Jamun | গাঢ় বেগুনি |
+| River | গাঢ় নীলাভ |
+| Black | সম্পূর্ণ কালো |
+
+অতিরিক্ত সুবিধা:
+
+- Auto-match Device।
+- Light / Dark Mode Toggle।
+- থিমের লাইভ প্রিভিউ।
+- পুরো ওয়েবসাইটে একই থিম প্রয়োগ।
+- ব্যবহারকারীর থিম স্বয়ংক্রিয়ভাবে সংরক্ষণ।
+
+### ৪.২ বাংলা Font Selection
+
+চারটি বাংলা ফন্ট থাকবে:
+
+১. Hind Siliguri  
+২. Noto Sans Bengali  
+৩. Noto Serif Bengali  
+৪. Tiro Bangla
+
+প্রতিটি ফন্টের নামের নিচে ছোট একটি Live Preview থাকবে।
+
+উদাহরণ:
+
+“বাংলা পড়তে আরাম লাগুক।”
+
+ব্যবহারকারী যেকোনো ফন্ট নির্বাচন করলে আর্টিকেলের লেখা সঙ্গে সঙ্গে সেই ফন্টে পরিবর্তিত হবে।
+
+### ৪.৩ Text Size
+
+ছোট A ও বড় A বাটনের মাধ্যমে লেখার আকার পরিবর্তন করা যাবে।
+
+- Default Size: ১০০%।
+- Minimum Size: ৮০%।
+- Maximum Size: ১৬০%।
+- প্রতিবার পরিবর্তনের সঙ্গে Live Preview।
+- মোবাইল ও ডেস্কটপে সঠিকভাবে প্রদর্শন।
+
+### ৪.৪ Line Spacing
+
+তিনটি অপশন থাকবে:
+
+- Tight।
+- Normal।
+- Loose।
+
+পাঠক নিজের পছন্দ অনুযায়ী লাইনের মধ্যবর্তী দূরত্ব পরিবর্তন করতে পারবেন।
+
+### ৪.৫ Saved Pieces
+
+Reader Settings থেকে ইউজারের সংরক্ষিত কনটেন্টগুলো দেখা যাবে।
+
+- Saved Articles।
+- Saved Poems।
+- Saved Pearls।
+- Saved Images।
+- Saved Series।
+
+### ৪.৬ Reset ও Local Storage
+
+- Reset Button।
+- সব সেটিংস ডিফল্ট অবস্থায় ফিরিয়ে আনা।
+- ব্রাউজারের Local Storage-এ সেটিংস সংরক্ষণ।
+- অ্যাকাউন্ট ছাড়া ব্যবহার করার সুবিধা।
+- লগইন করলে প্রয়োজনে একাধিক ডিভাইসে সেটিংস Sync।
+
+### ৪.৭ অতিরিক্ত Reader Features
+
+- Reading Progress।
+- Estimated Reading Time।
+- Distraction-free Reading Mode।
+- Fullscreen Reading।
+- Table of Contents।
+- Reading Progress Bar।
+- Previous / Next Article।
+
+---
+
+## ৫. User Account, Login ও Profile System
+
+প্রতিটি পাঠকের জন্য একটি ব্যক্তিগত অ্যাকাউন্ট ব্যবস্থা থাকবে।
+
+### ৫.১ Profile Dropdown
+
+হেডারের Profile Icon-এ ক্লিক করলে একটি Dropdown Menu খুলবে।
+
+**লগইন করা থাকলে:**
+
+- Avatar।
+- Username।
+- Email Address।
+- Profile।
+- My Comments।
+- Saved Pieces।
+- Reading History।
+- Newsletter Status।
+- Sign Out।
+
+**লগইন করা না থাকলে:**
+
+- Sign In।
+- Create Account।
+
+### ৫.২ Registration ও Login
+
+ইউজার অ্যাকাউন্ট তৈরি ও লগইনের জন্য থাকবে:
+
+- Email ও Password Registration।
+- Login।
+- Google Sign In।
+- Email Verification।
+- Forgot Password।
+- Password Reset।
+- Secure Sign Out।
+
+### ৫.৩ Profile Dashboard
+
+প্রতিটি ইউজারের নিজস্ব Profile Settings Page থাকবে।
+
+**Picture:**
+
+- বর্তমান প্রোফাইল ছবি।
+- Change Picture।
+- নতুন ছবি আপলোড।
+- ছবি Remove।
+- ছবির ফাইল সাইজ ও ফরম্যাট যাচাই।
+
+**Name:**
+
+- নাম পরিবর্তনের Input Field।
+- Save Button।
+
+**Email:**
+
+- বর্তমান ইমেইল।
+- নতুন ইমেইল।
+- Send Verification Code।
+- Verify Code।
+- ইমেইল পরিবর্তন।
+
+**Email Notifications:**
+
+- Email me when someone replies।
+- মন্তব্যের উত্তরের ইমেইল নোটিফিকেশন।
+
+**Newsletter:**
+
+- Email me new writing।
+- Subscribe / Unsubscribe।
+- Subscription Status।
+
+**My Comments:**
+
+- ইউজারের সব মন্তব্য।
+- কোন লেখায় মন্তব্য করেছেন।
+- মন্তব্যের তারিখ।
+- মন্তব্য Edit / Delete।
+- Reply Notification।
+
+**Sign Out:**
+
+নিরাপদে অ্যাকাউন্ট থেকে লগআউট করার ব্যবস্থা।
+
+---
+
+## ৬. প্রকাশনা ও কনটেন্ট ব্যবস্থাপনা
+
+ওয়েবসাইটে কনটেন্টগুলো আলাদা আলাদা ক্যাটাগরি ও সংগ্রহ অনুযায়ী সাজানো থাকবে।
+
+### ৬.১ Category System
+
+প্রস্তাবিত ক্যাটাগরি:
+
+- ইসলাম।
+- উম্মাহ।
+- ইতিহাস।
+- সমাজ ও সংস্কৃতি।
+- সমসাময়িক।
+- জীবনদর্শন।
+- আত্মশুদ্ধি।
+- পরিবার ও প্যারেন্টিং।
+- সাহিত্য।
+- কবিতা।
+- রামাদান।
+- বই ও বই পর্যালোচনা।
+- অন্যান্য।
+
+প্রতিটি ক্যাটাগরির নিজস্ব Archive Page থাকবে।
+
+### ৬.২ Category Archive Page
+
+প্রতিটি ক্যাটাগরি পেজে থাকবে:
+
+- ক্যাটাগরির নাম।
+- ক্যাটাগরির পরিচিতি।
+- Featured Article।
+- Latest Articles।
+- সব প্রকাশিত লেখা।
+- লেখক।
+- Pagination।
+- Sorting।
+
+Sorting Options:
+
+- Latest।
+- Oldest।
+- Most Viewed।
+- Most Popular।
+
+### ৬.৩ Writer / Author Page
+
+প্রতিটি লেখকের জন্য আলাদা প্রোফাইল পেজ থাকবে।
+
+এতে থাকবে:
+
+- Profile Picture।
+- লেখকের নাম।
+- সংক্ষিপ্ত পরিচিতি।
+- Biography।
+- Social Media Links।
+- মোট প্রকাশিত লেখার সংখ্যা।
+- সর্বশেষ প্রকাশিত লেখা।
+- লেখকের সব লেখা।
+- লেখকের সিরিজ।
+
+### ৬.৪ Series ও Episode Management
+
+একটি সিরিজের অধীনে একাধিক পর্ব থাকবে।
+
+উদাহরণ:
+
+**সীরাহ সিরিজ**
+
+- পর্ব ১: নবীজীর শৈশব।
+- পর্ব ২: নবুওয়াতের সূচনা।
+- পর্ব ৩: মক্কার জীবন।
+- পর্ব ৪: হিজরত।
+- পর্ব ৫: মদিনার জীবন।
+
+প্রতিটি পর্বে লেখা ও অডিও উভয়ই থাকতে পারবে।
+
+### ৬.৫ All Lists Page
+
+একটি কেন্দ্রীয় তালিকাসমূহ পেজ থাকবে।
+
+এখানে থাকবে:
+
+- সব লেখা।
+- সব লেখক।
+- সব ক্যাটাগরি।
+- সব সিরিজ।
+- সব অডিও।
+- সব কবিতা।
+- সব ইতিহাসের লেখা।
+- সব দেওয়াল চিত্র।
+- সব ছড়ানো মুক্তা।
+- জনপ্রিয় লেখা।
+- সর্বাধিক পঠিত লেখা।
+
+---
+
+## ৭. Article Reading Page — সম্পূর্ণ লেখার পেজ
+
+প্রতিটি আর্টিকেলের জন্য আলাদা, সুন্দর ও পাঠবান্ধব বিস্তারিত পেজ থাকবে।
+
+### ৭.১ Header Information
+
+- Category।
+- Article Title।
+- Subtitle / Description।
+- Author Name।
+- Author Avatar।
+- Publish Date।
+- Updated Date।
+- Estimated Reading Time।
+- View Count।
+
+### ৭.২ Article Content
+
+- Featured Image।
+- মূল লেখা।
+- Heading ও Subheading।
+- Paragraph।
+- Image Gallery।
+- Quote Block।
+- Reference ও Footnotes।
+- Table।
+- Embedded Audio।
+- Embedded Video।
+
+### ৭.৩ Reader Toolbar
+
+- Aa Settings।
+- Save Article।
+- Share।
+- Copy Link।
+- Print।
+- Fullscreen।
+
+### ৭.৪ Article Navigation
+
+- Previous Article।
+- Next Article।
+- Related Articles।
+- More From This Author।
+
+### ৭.৫ Comments System
+
+পাঠকদের জন্য মন্তব্য করার ব্যবস্থা থাকবে।
+
+- Comment Input।
+- Post Comment।
+- Reply।
+- Comment Like।
+- নিজের মন্তব্য Edit / Delete।
+- Report Comment।
+- Admin Moderation।
+
+### ৭.৬ Reading Progress
+
+পাঠক কোনো লেখা কতটুকু পড়েছেন, সেটি সংরক্ষণ করা হবে।
+
+পরে ফিরে এলে আগের পড়ার অবস্থান থেকে আবার শুরু করতে পারবেন।
+
+---
+
+## ৮. Search System — উন্নত সার্চ ব্যবস্থা
+
+হেডারের Search Icon-এ ক্লিক করলে একটি Search Panel অথবা Search Page খুলবে।
+
+অনুসন্ধান করা যাবে:
+
+- আর্টিকেল।
+- কবিতা।
+- লেখক।
+- ক্যাটাগরি।
+- সিরিজ।
+- অডিও।
+- দেওয়াল চিত্র।
+- ছড়ানো মুক্তা।
+
+### Search Features
+
+১. Live Search।  
+২. Search Suggestions।  
+৩. Recent Searches।  
+৪. Search Filters।  
+৫. Category Filter।  
+৬. Author Filter।  
+৭. Date Filter।  
+৮. Search Result Pagination।  
+৯. বাংলা ও ইংরেজি উভয় ভাষায় অনুসন্ধান।
+
+বাংলা বানান, যুক্তাক্ষর, শব্দের ভিন্ন রূপ ও কাছাকাছি বানান বিবেচনা করে সার্চ ব্যবস্থা তৈরি করতে হবে।
+
+---
+
+## ৯. Media ও Audio Player
+
+মিডিয়া বিভাগে অডিও ও ভিডিও কনটেন্ট আলাদাভাবে সাজানো থাকবে।
+
+### ৯.১ Media Categories
+
+- Audiobooks।
+- Islamic Lectures।
+- Seerah।
+- Sahaba Biography।
+- Podcast।
+- Audio Series।
+- Video Lectures।
+
+### ৯.২ Audio Player Features
+
+| ফিচার | কার্যকারিতা |
+|---|---|
+| Play / Pause | অডিও চালানো ও বন্ধ করা |
+| Previous / Next | আগের ও পরের পর্ব |
+| 10 Sec Back | ১০ সেকেন্ড পিছনে যাওয়া |
+| 10 Sec Forward | ১০ সেকেন্ড সামনে যাওয়া |
+| Playback Speed | 0.75x থেকে 2x |
+| Progress Bar | অডিওর অগ্রগতি |
+| Volume | শব্দ নিয়ন্ত্রণ |
+| Playlist | পর্বগুলোর তালিকা |
+| Continue Listening | আগের জায়গা থেকে শোনা |
+| Sleep Timer | নির্দিষ্ট সময় পর বন্ধ |
+
+### ৯.৩ Sticky Mini Player
+
+অডিও চালানোর পর ব্যবহারকারী অন্য পেজে গেলেও অডিও চালু থাকবে।
+
+স্ক্রিনের নিচে একটি Mini Player দেখা যাবে।
+
+এতে থাকবে:
+
+- Cover Image।
+- অডিওর নাম।
+- Play / Pause।
+- Previous / Next।
+- Progress।
+- Expand Player।
+
+---
+
+## ১০. Admin Dashboard — পূর্ণাঙ্গ ওয়েবসাইট ব্যবস্থাপনা
+
+ওয়েবসাইট পরিচালনার জন্য একটি আলাদা, নিরাপদ এবং পূর্ণাঙ্গ Admin Dashboard তৈরি করতে হবে।
+
+অ্যাডমিন যেন কোনো কোড পরিবর্তন ছাড়াই ওয়েবসাইটের সব কনটেন্ট, ব্যবহারকারী, ক্যাটাগরি, মিডিয়া ও সেটিংস পরিচালনা করতে পারেন।
+
+### ১০.১ Dashboard Overview
+
+ড্যাশবোর্ডে দেখা যাবে:
+
+- মোট আর্টিকেল।
+- মোট লেখক।
+- মোট ইউজার।
+- মোট ভিউ।
+- মোট অডিও।
+- মোট মন্তব্য।
+- Newsletter Subscribers।
+- দৈনিক ও মাসিক ভিজিটর।
+- জনপ্রিয় লেখা।
+- সাম্প্রতিক কার্যক্রম।
+
+### ১০.২ Content Management
+
+অ্যাডমিন নিচের সব ধরনের কনটেন্ট তৈরি, সম্পাদনা, প্রকাশ ও মুছে ফেলতে পারবেন।
+
+| কনটেন্ট | কাজ |
+|---|---|
+| Articles | লেখা তৈরি ও প্রকাশ |
+| Poems | কবিতা প্রকাশ |
+| History | ইতিহাসের লেখা |
+| Pearls | ছোট নোট ও উদ্ধৃতি |
+| Wall Images | গ্রাফিক্স আপলোড |
+| Series | সিরিজ তৈরি |
+| Episodes | সিরিজের পর্ব তৈরি |
+| Media | অডিও ও ভিডিও |
+| Parenting | প্যারেন্টিং লেখা |
+| Ramadan | রমজানের কনটেন্ট |
+
+### ১০.৩ Advanced Article Editor
+
+অ্যাডমিনের জন্য একটি আধুনিক Content Editor থাকবে।
+
+ফিল্ডগুলো:
+
+- Title।
+- Slug।
+- Subtitle।
+- Featured Image।
+- Article Body।
+- Category।
+- Tags।
+- Author।
+- SEO Title।
+- Meta Description।
+- Publish Date।
+- Draft।
+- Schedule Publish।
+- Featured Article Toggle।
+
+অ্যাকশন:
+
+- Save Draft।
+- Preview।
+- Publish।
+- Update।
+- Delete।
+
+লেখার মধ্যে ছবি, ভিডিও, অডিও, টেবিল, উদ্ধৃতি, লিংক ও রেফারেন্স যোগ করার ব্যবস্থা থাকবে।
+
+### ১০.৪ User Management
+
+- সব ইউজারের তালিকা।
+- নাম ও ইমেইল।
+- অ্যাকাউন্টের অবস্থা।
+- Email Verification Status।
+- User Role।
+- Block / Unblock।
+- Account Management।
+- Newsletter Status।
+
+### ১০.৫ Comment Management
+
+- সব মন্তব্য দেখা।
+- নতুন মন্তব্য Approve।
+- Spam শনাক্ত করা।
+- মন্তব্য Delete।
+- Reported Comments।
+- User Restriction।
+- Reply Management।
+
+### ১০.৬ Author Management
+
+- নতুন লেখক তৈরি।
+- লেখকের ছবি।
+- Biography।
+- Social Links।
+- লেখকের প্রকাশিত লেখা নির্ধারণ।
+- লেখকের প্রোফাইল সম্পাদনা।
+
+### ১০.৭ Website Settings
+
+অ্যাডমিন নিয়ন্ত্রণ করতে পারবেন:
+
+- Website Logo।
+- Website Name।
+- Website Description।
+- Header Navigation।
+- Footer।
+- Social Media Links।
+- Homepage Sections।
+- Featured Article।
+- Newsletter।
+- SEO Settings।
+- Analytics Integration।
+- RSS Feeds।
+
+---
+
+## ১১. অতিরিক্ত উন্নত ফিচার
+
+মূল ওয়েবসাইটের বৈশিষ্ট্যগুলোর পাশাপাশি পাঠকদের জন্য কিছু বাড়তি সুবিধা যুক্ত করতে হবে।
+
+### ১১.১ Reading History
+
+ইউজার আগে কোন কোন লেখা পড়েছেন এবং কতটুকু পড়েছেন, তা সংরক্ষণ করা হবে।
+
+### ১১.২ Bookmark Collections
+
+ব্যবহারকারী নিজের পছন্দ অনুযায়ী একাধিক Bookmark Collection তৈরি করতে পারবেন।
+
+উদাহরণ:
+
+- পড়ব।
+- প্রিয় লেখা।
+- গুরুত্বপূর্ণ লেখা।
+- ভবিষ্যতের জন্য সংরক্ষিত।
+
+### ১১.৩ Personal Notes
+
+পাঠক কোনো লেখার নির্দিষ্ট অংশ Highlight করে ব্যক্তিগত নোট তৈরি ও সংরক্ষণ করতে পারবেন।
+
+### ১১.৪ Text to Speech
+
+সমর্থিত বাংলা Text-to-Speech প্রযুক্তির মাধ্যমে পাঠক লেখাকে অডিও হিসেবে শুনতে পারবেন।
+
+### ১১.৫ Social Sharing
+
+- Facebook।
+- WhatsApp।
+- Telegram।
+- Copy Link।
+
+### ১১.৬ PWA Support
+
+ওয়েবসাইটটি Progressive Web App হিসেবে ব্যবহার করার সুবিধা থাকবে, যাতে সমর্থিত ডিভাইসে হোমস্ক্রিনে ইনস্টল করা যায়।
+
+### ১১.৭ Personalized Newsletter
+
+পাঠক নিজের পছন্দের ক্যাটাগরি নির্বাচন করে সেই বিষয়ে নতুন লেখা প্রকাশিত হলে ইমেইল পেতে পারবেন।
+
+### ১১.৮ Notification System
+
+- নতুন লেখা প্রকাশের নোটিফিকেশন।
+- মন্তব্যের উত্তরের নোটিফিকেশন।
+- নিউজলেটার নোটিফিকেশন।
+- সিরিজের নতুন পর্বের নোটিফিকেশন।
+
+---
+
+## ১২. UI/UX Design System
+
+ওয়েবসাইটের ডিজাইন হবে:
+
+- Minimalist।
+- Modern।
+- Clean।
+- Reader-Friendly।
+- Elegant।
+- Responsive।
+- Fast Loading।
+- Mobile-Friendly।
+
+ডিজাইনে অপ্রয়োজনীয় জিনিস এড়িয়ে চলতে হবে। পাঠকের মূল মনোযোগ থাকবে লেখা, ছবি ও অডিও কনটেন্টের ওপর।
+
+### ১২.১ Color System
+
+প্রাথমিক ডিজাইনের জন্য প্রস্তাবিত রং:
+
+| ব্যবহার | রং |
+|---|---|
+| Primary | #286B4B |
+| Background | #FFFFFF |
+| Main Text | #242424 |
+| Secondary Text | #777777 |
+| Border | #E8E8E8 |
+| Accent | #D5A65A |
+
+Reader Settings থেকে প্রয়োজন অনুযায়ী থিম পরিবর্তন করা যাবে।
+
+### ১২.২ Typography
+
+প্রস্তাবিত ফন্ট:
+
+- Hind Siliguri।
+- Noto Sans Bengali।
+- Noto Serif Bengali।
+- Tiro Bangla।
+- Inter।
+
+বাংলা লেখার ক্ষেত্রে ফন্টের পাঠযোগ্যতা, যুক্তাক্ষর এবং লাইনের সঠিক উচ্চতা নিশ্চিত করতে হবে।
+
+### ১২.৩ Responsive Design
+
+তিন ধরনের ডিভাইসের জন্য সম্পূর্ণ Responsive Design তৈরি করতে হবে:
+
+- Desktop।
+- Tablet।
+- Mobile।
+
+মোবাইলে Header, Navigation, Article Layout, Audio Player, Cards এবং Reader Settings বিশেষভাবে পরীক্ষা করতে হবে।
+
+### ১২.৪ Animation
+
+- Smooth Hover।
+- Subtle Fade In।
+- Dropdown Animation।
+- Loading Skeleton।
+- Button Interaction।
+- Smooth Scrolling।
+
+অতিরিক্ত অ্যানিমেশন ব্যবহার করা যাবে না।
+
+---
+
+## ১৩. Technical Architecture
+
+ওয়েবসাইটটি আধুনিক Custom Coding ব্যবহার করে তৈরি করতে হবে।
+
+প্রস্তাবিত প্রযুক্তি:
+
+| প্রযুক্তি | ব্যবহার |
+|---|---|
+| Next.js | মূল ওয়েবসাইট ও Routing |
+| React | UI Components |
+| TypeScript | নির্ভরযোগ্য কোড |
+| Tailwind CSS | Styling |
+| Supabase | Authentication ও Backend |
+| PostgreSQL | Database |
+| Supabase Storage | ছবি ও ফাইল সংরক্ষণ |
+| Cloudflare | CDN ও Security |
+| Vercel | Hosting ও Deployment |
+
+প্রযুক্তিগুলো প্রকল্পের চাহিদা অনুযায়ী ব্যবহার করতে হবে। প্রয়োজন ছাড়া অতিরিক্ত জটিলতা তৈরি করা যাবে না।
+
+### ১৩.১ Database Structure
+
+প্রয়োজনীয় Database Tables:
+
+| Table | কাজ |
+|---|---|
+| users | ব্যবহারকারীর তথ্য |
+| profiles | ইউজারের প্রোফাইল |
+| articles | সব আর্টিকেল |
+| categories | ক্যাটাগরি |
+| tags | ট্যাগ |
+| authors | লেখক |
+| series | সিরিজ |
+| episodes | সিরিজের পর্ব |
+| media | অডিও ও ভিডিও |
+| poems | কবিতা |
+| pearls | ছোট নোট |
+| wall_images | দেওয়াল চিত্র |
+| bookmarks | সংরক্ষিত কনটেন্ট |
+| bookmark_collections | Bookmark Collection |
+| reading_history | পড়ার ইতিহাস |
+| comments | মন্তব্য |
+| comment_replies | মন্তব্যের উত্তর |
+| newsletter | নিউজলেটার |
+| notifications | নোটিফিকেশন |
+| reader_preferences | Reader Settings |
+| page_views | ভিউ গণনা |
+
+প্রয়োজনে আলাদা Junction Table, Permission Table এবং Settings Table তৈরি করতে হবে।
+
+### ১৩.২ Security
+
+ওয়েবসাইটের নিরাপত্তা নিশ্চিত করতে হবে।
+
+- Secure Authentication।
+- Role-Based Access Control।
+- Database Row Level Security।
+- Admin Permission Protection।
+- Input Validation।
+- Rate Limiting।
+- Spam Protection।
+- Secure File Upload।
+- Email Verification।
+- Password Security।
+- Regular Database Backup।
+
+কোনো সাধারণ ইউজার যেন অন্য ইউজারের ব্যক্তিগত তথ্য, বুকমার্ক, মন্তব্য বা অ্যাকাউন্ট অনুমতি ছাড়া পরিবর্তন করতে না পারেন।
+
+### ১৩.৩ SEO ও Performance
+
+- SEO-friendly URL।
+- XML Sitemap।
+- Robots.txt।
+- Meta Title ও Description।
+- Open Graph Image।
+- Structured Data।
+- Canonical URL।
+- Image Optimization।
+- Lazy Loading।
+- Server-side Rendering।
+- Caching।
+- Core Web Vitals Optimization।
+- বাংলা কনটেন্টের সঠিক Indexing।
+
+---
+
+## ১৪. URL Structure
+
+ওয়েবসাইটের URL পরিষ্কার, সংক্ষিপ্ত এবং SEO-friendly হতে হবে।
+
+প্রস্তাবিত URL Structure:
+
+```text
+/
+
+ /media
+ /wall
+ /history
+ /pearls
+ /ramadan
+ /series
+ /parenting
+ /poems
+ /lists
+
+ /writers
+ /writer/author-name
+
+ /category/category-name
+ /article/article-slug
+
+ /series/series-name
+ /series/series-name/episode-1
+
+ /search?q=বাংলা
+
+ /profile
+ /profile/comments
+ /profile/saved
+ /profile/history
+
+ /settings
+ /login
+ /register
+
+ /admin
+ /admin/articles
+ /admin/authors
+ /admin/users
+ /admin/categories
+ /admin/media
+ /admin/comments
+ /admin/settings
+```
+
+প্রকৃত কনটেন্টের ভিত্তিতে URL তৈরি করতে হবে। কোনো পেজের URL পরিবর্তন হলে প্রয়োজনীয় Redirect রাখতে হবে।
+
+---
+
+## ১৫. সম্পূর্ণ ওয়েবসাইটের Sitemap
+
+### মূল ওয়েবসাইট
+
+- মূলপাতা।
+- মিডিয়া।
+- দেওয়াল চিত্র।
+- ইতিহাসের পাতা।
+- ছড়ানো মুক্তা।
+- রামাদান।
+- সিরিজ।
+- প্যারেন্টিং।
+- কবিতা।
+- তালিকাসমূহ।
+- লেখক তালিকা।
+- যোগাযোগ।
+
+### কনটেন্ট পেজ
+
+- Article Details।
+- Category Archive।
+- Author Profile।
+- Series Details।
+- Episode Details।
+- Media Details।
+- Search Results।
+
+### ইউজার অ্যাকাউন্ট
+
+- Login।
+- Registration।
+- Profile।
+- My Comments।
+- Saved Pieces।
+- Bookmark Collections।
+- Reading History।
+- Reader Settings।
+- Newsletter Preferences।
+
+### Admin Dashboard
+
+- Dashboard Overview।
+- Articles Management।
+- Authors Management।
+- Categories Management।
+- Series Management।
+- Media Management।
+- Poems Management।
+- Pearls Management।
+- Wall Images Management।
+- User Management।
+- Comments Management।
+- Newsletter Management।
+- Website Settings।
+- SEO Settings।
+- Analytics।
+
+---
+
+## ১৬. Development Roadmap
+
+সম্পূর্ণ ওয়েবসাইটটি ধাপে ধাপে তৈরি করতে হবে। কোনো গুরুত্বপূর্ণ ফিচার অসম্পূর্ণ রেখে পরবর্তী ধাপে যাওয়া যাবে না।
+
+### Phase 1 — Research ও UI/UX Design
+
+- দুটি রেফারেন্স ওয়েবসাইট বিশ্লেষণ।
+- সম্পূর্ণ Sitemap।
+- Header ও Footer Design।
+- Homepage Design।
+- Article Page Design।
+- Category Page Design।
+- Reader Settings Design।
+- Profile Dashboard Design।
+- Admin Dashboard Design।
+- Desktop ও Mobile Design।
+
+### Phase 2 — Frontend Development
+
+- Next.js Project Setup।
+- React Components।
+- Header ও Navigation।
+- Homepage Sections।
+- Article Layout।
+- Category ও Author Pages।
+- Responsive Design।
+- Reader Settings।
+- Audio Player।
+- Search Interface।
+
+### Phase 3 — Backend ও Database
+
+- Database Setup।
+- User Authentication।
+- Profile Management।
+- Article Management।
+- Category Management।
+- Author Management।
+- Series Management।
+- Media Storage।
+- Admin Dashboard।
+
+### Phase 4 — User Features
+
+- Bookmark।
+- Bookmark Collections।
+- Comments।
+- Reply System।
+- Reading History।
+- Reading Progress।
+- Newsletter।
+- Profile Settings।
+- Notifications।
+
+### Phase 5 — Advanced Features
+
+- Advanced Search।
+- Audio Playlist।
+- Continue Listening।
+- RSS Feeds।
+- PWA।
+- Analytics।
+- SEO।
+- Performance Optimization।
+
+### Phase 6 — Testing ও Launch
+
+- Desktop Testing।
+- Mobile Testing।
+- Tablet Testing।
+- Authentication Testing।
+- Database Testing।
+- Security Testing।
+- Audio Testing।
+- Reader Settings Testing।
+- Admin Dashboard Testing।
+- Performance Testing।
+- Bug Fixing।
+- Domain Connection।
+- Production Deployment।
+
+---
+
+## ১৭. Quality Assurance — চূড়ান্ত পরীক্ষার তালিকা
+
+ওয়েবসাইট সম্পূর্ণ হয়েছে বলে গণ্য করার আগে প্রতিটি ফিচার বাস্তবে কাজ করছে কি না পরীক্ষা করতে হবে।
+
+| পরীক্ষার বিষয় | প্রত্যাশিত ফলাফল |
+|---|---|
+| Homepage | সব সেকশন সঠিকভাবে দেখা যায় |
+| Navigation | সব লিংক কার্যকর |
+| Reader Settings | থিম, ফন্ট ও সাইজ পরিবর্তন হয় |
+| Local Storage | সেটিংস সংরক্ষিত থাকে |
+| Login | নিরাপদে লগইন করা যায় |
+| Registration | অ্যাকাউন্ট তৈরি করা যায় |
+| Profile | তথ্য পরিবর্তন করা যায় |
+| Bookmark | Save ও Unsave কাজ করে |
+| Comments | মন্তব্য ও Reply কাজ করে |
+| Reading History | পড়ার ইতিহাস সংরক্ষিত হয় |
+| Audio Player | সব প্লেব্যাক কন্ট্রোল কাজ করে |
+| Search | বাংলা কনটেন্ট পাওয়া যায় |
+| Newsletter | সাবস্ক্রিপশন ও আনসাবস্ক্রিপশন কাজ করে |
+| Admin | সব কনটেন্ট পরিচালনা করা যায় |
+| Responsive | সব ডিভাইসে সঠিকভাবে চলে |
+| SEO | সার্চ ইঞ্জিনে Index করার উপযোগী |
+| Security | অনুমতি ছাড়া ডেটা পরিবর্তন করা যায় না |
+
+শুধু ডিজাইন তৈরি করে কাজ শেষ করা যাবে না। প্রতিটি বাটন, লিংক, মেনু, ইনপুট, সেটিংস ও অ্যাকশন বাস্তবে কার্যকর থাকতে হবে।
+
+---
+
+## ১৮. মূল রেফারেন্স ও ডিজাইন অনুপ্রেরণা
+
+প্রকল্প তৈরির সময় নিচের ওয়েবসাইটগুলো পর্যবেক্ষণ ও বিশ্লেষণ করতে হবে।
+
+**প্রধান ওয়েবসাইট:**
+
+১. হয়তোবা: https://hoytoba.com/
+
+২. হয়তোবা — তালিকাসমূহ: https://hoytoba.com/lists
+
+৩. হয়তোবা — লেখক প্রোফাইল: https://hoytoba.com/author/hoytoba
+
+৪. চিন্তাপরাধ: https://chintaporadh.com/
+
+৫. চিন্তাপরাধ — তালিকাসমূহ: https://chintaporadh.com/lists
+
+**অতিরিক্ত ডিজাইন অনুপ্রেরণা:**
+
+- Dribbble: https://dribbble.com/
+- Behance: https://www.behance.net/
+- Tailwind Elements: https://tw-elements.com/
+- Astro Themes: https://astro.build/themes/
+
+প্রয়োজনে এসব জায়গা থেকে আধুনিক Editorial Design, Typography, Dashboard এবং Reader Interface-এর ধারণা নেওয়া যাবে। তবে অন্য কোনো ডিজাইনের হুবহু কপি করা যাবে না।
+
+---
+
+## ১৯. চূড়ান্ত প্রকল্পের লক্ষ্য ও প্রত্যাশা
+
+আমার চূড়ান্ত লক্ষ্য হলো একটি পূর্ণাঙ্গ, আধুনিক, নিরাপদ, দ্রুতগতির এবং ব্যবহারবান্ধব বাংলা Digital Reading & Publishing Platform তৈরি করা।
+
+ওয়েবসাইটটির মধ্যে থাকবে:
+
+- হয়তোবার মতো সমৃদ্ধ সাহিত্য, অডিও ও মাল্টিমিডিয়া অভিজ্ঞতা।
+- চিন্তাপরাধের মতো পরিচ্ছন্ন প্রকাশনা ও লেখককেন্দ্রিক কাঠামো।
+- উন্নত Reader Settings।
+- ১৩টি Theme Option।
+- চারটি বাংলা Font Option।
+- Text Size ও Line Spacing Control।
+- ব্যক্তিগত User Account।
+- Bookmark ও Reading History।
+- সম্পূর্ণ Article ও Category Management।
+- উন্নত Audio Player।
+- Author ও Series Management।
+- Comments ও Reply System।
+- Newsletter।
+- বাংলা Search।
+- পূর্ণাঙ্গ Admin Dashboard।
+- SEO ও Performance Optimization।
+- Desktop, Tablet ও Mobile Support।
+
+### ১৯.১ বিশেষ নির্দেশনা
+
+১. দুটি রেফারেন্স ওয়েবসাইট ভালোভাবে পর্যবেক্ষণ না করে সরাসরি ডেভেলপমেন্ট শুরু করা যাবে না।
+
+২. প্রথমে পুরো ওয়েবসাইটের ডিজাইন ও কাঠামো পরিকল্পনা করতে হবে।
+
+৩. প্রতিটি পেজের জন্য আলাদা ও সামঞ্জস্যপূর্ণ ডিজাইন তৈরি করতে হবে।
+
+৪. ওয়েবসাইটের প্রতিটি সেকশনের মধ্যে ডিজাইনগত সামঞ্জস্য বজায় রাখতে হবে।
+
+৫. বাংলা ভাষা ও বাংলা টাইপোগ্রাফিকে বিশেষ গুরুত্ব দিতে হবে।
+
+৬. কোনো ফিচার শুধু দেখানোর জন্য তৈরি করা যাবে না; সেটি বাস্তবে কাজ করতে হবে।
+
+৭. অ্যাডমিন যেন সহজে নতুন লেখা, ছবি, অডিও, সিরিজ, ক্যাটাগরি ও লেখক যুক্ত করতে পারেন।
+
+৮. অপ্রয়োজনীয় পেইড সার্ভিস বা জটিল প্রযুক্তি ব্যবহার করা যাবে না, যদি সহজ ও কার্যকর বিকল্প থাকে।
+
+৯. ওয়েবসাইটের প্রতিটি গুরুত্বপূর্ণ ফিচার পরীক্ষা করে তারপর প্রকাশ করতে হবে।
+
+১০. কাজের প্রতিটি ধাপ পরিষ্কারভাবে সম্পন্ন করতে হবে এবং কোনো অসম্পূর্ণ বা নকল ডেমোকে চূড়ান্ত ওয়েবসাইট হিসেবে উপস্থাপন করা যাবে না।
+
+## ২০. চূড়ান্ত নির্দেশনা
+
+আমি একটি সাধারণ ব্লগ বা নিউজ ওয়েবসাইট তৈরি করতে চাই না। আমি এমন একটি পূর্ণাঙ্গ ডিজিটাল প্ল্যাটফর্ম তৈরি করতে চাই, যেখানে সাহিত্য, প্রবন্ধ, ইসলামিক ইতিহাস, কবিতা, অডিওবুক, ধারাবাহিক আলোচনা ও বিভিন্ন শিক্ষণীয় কনটেন্ট একসঙ্গে থাকবে।
+
+পাঠক এখানে শুধু লেখা পড়বেন না; বরং নিজের পছন্দ অনুযায়ী পড়ার পরিবেশ সাজাতে পারবেন, গুরুত্বপূর্ণ লেখা সংরক্ষণ করতে পারবেন, পড়ার অগ্রগতি ধরে রাখতে পারবেন, অডিও শুনতে পারবেন এবং নিজের ব্যক্তিগত অ্যাকাউন্ট পরিচালনা করতে পারবেন।
+
+অন্যদিকে লেখক ও প্রকাশকেরা সহজে নিজেদের লেখা ও অন্যান্য কনটেন্ট প্রকাশ করতে পারবেন এবং অ্যাডমিন একটি কেন্দ্রীয় Dashboard থেকে পুরো ওয়েবসাইট পরিচালনা করতে পারবেন।
+
+**সর্বশেষ প্রত্যাশা: হয়তোবা ও চিন্তাপরাধের ভালো বৈশিষ্ট্যগুলোকে ভিত্তি করে একটি স্বতন্ত্র, নান্দনিক, সম্পূর্ণ কার্যকর, নিরাপদ এবং দীর্ঘমেয়াদে সম্প্রসারণযোগ্য বাংলা ডিজিটাল প্রকাশনা ও রিডিং প্ল্যাটফর্ম তৈরি করা।**
+
+এই প্রকল্পের প্রতিটি সিদ্ধান্তে পাঠকের অভিজ্ঞতা, কনটেন্টের মান, বাংলা ভাষার সৌন্দর্য, সহজ ব্যবহার এবং প্রযুক্তিগত নির্ভরযোগ্যতাকে সর্বোচ্চ গুরুত্ব দিতে হবে।

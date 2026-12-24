@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অপেক্ষা — Reader Settings Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #eef5f0;
+      --bg-card: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5d54;
+      --border-color: #cde0d3;
+      --font-family: 'Noto Serif Bengali', serif;
+      --reader-scale: 1;
+      --reader-leading: 1.75;
+      --accent: #1b5e43;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.22s ease, color 0.22s ease;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand {
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .aa-btn { font-size: 15px; font-weight: 700; padding: 6px 14px; }
+    .aa-btn.open { border-color: var(--accent); }
+
+    /* Floating Reader Settings Card */
+    .settings-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 372px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      color: #111827;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      font-family: 'Hind Siliguri', sans-serif;
+      overflow: hidden;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .settings-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px 11px;
+    }
+
+    .popover-title-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: default;
+    }
+
+    .popover-title-btn.clickable { cursor: pointer; }
+    .popover-title-btn.clickable:hover { color: var(--accent); }
+
+    .close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .popover-body { padding: 0 18px 14px; }
+
+    .swatch-grid-light {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .swatch-grid-dark {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .swatch-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .swatch-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(17, 24, 39, 0.16);
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-grid-dark .swatch-circle {
+      width: 33px;
+      height: 33px;
+      font-size: 14px;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .swatch-item:hover .swatch-circle { transform: scale(1.06); }
+
+    .swatch-item.active .swatch-circle {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+    }
+
+    .swatch-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: #4b5563;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .swatch-grid-dark .swatch-label { font-size: 9.2px; }
+
+    .swatch-item.active .swatch-label {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .auto-btn {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .auto-btn.active {
+      border-color: var(--accent);
+      background: #ecfdf5;
+      color: var(--accent);
+    }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .font-card {
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .font-card.active {
+      border-color: var(--accent);
+      background: #f0f9f4;
+    }
+
+    .font-name {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .font-sample {
+      font-size: 14px;
+      color: #111827;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .size-block { margin-bottom: 14px; }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 7px;
+    }
+
+    .control-value { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .a-small { font-size: 12px; font-weight: 700; color: #6b7280; }
+    .a-large { font-size: 19px; font-weight: 700; color: #374151; }
+
+    .size-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 28.5%), #e5e7eb var(--pct, 28.5%), #e5e7eb 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .size-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .saved-row {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .saved-left { display: inline-flex; align-items: center; gap: 8px; }
+    .saved-count { font-size: 12px; color: #6b7280; }
+
+    .saved-panel-empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .popover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-top: 1px solid #e5e7eb;
+      background: #fcfcfd;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .reset-btn {
+      border: none;
+      background: transparent;
+      color: #374151;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Sample Article & Cards */
+    .article-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 36px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .article-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .article-title {
+      font-family: var(--font-family);
+      font-size: calc(32px * var(--reader-scale));
+      line-height: 1.32;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+
+    .article-content {
+      font-family: var(--font-family);
+      font-size: calc(17px * var(--reader-scale));
+      line-height: var(--reader-leading);
+      color: var(--text-primary);
+    }
+
+    .article-content p { margin-bottom: 1.25em; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">অপেক্ষা</div>
+      <div class="nav-actions">
+        <button id="bookmarkBtn" class="nav-btn" type="button">
+          <svg id="bmIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+          </svg>
+          <span id="bmLabel">সংরক্ষণ</span>
+        </button>
+
+        <button id="aaBtn" class="nav-btn aa-btn open" type="button" aria-expanded="true">Aa</button>
+
+        <section id="settingsPopover" class="settings-popover open" role="dialog" aria-label="Reader settings">
+          <div class="popover-header">
+            <button id="popoverTitleBtn" class="popover-title-btn" type="button">
+              <span id="popoverBackIcon" style="display:none;">&larr;</span>
+              <span id="popoverTitle">Reader settings</span>
+            </button>
+            <button id="closePopover" class="close-btn" type="button" aria-label="Close">&times;</button>
+          </div>
+
+          <div class="popover-body">
+            <div id="mainView">
+              <div id="lightSwatches" class="swatch-grid-light"></div>
+              <div id="darkSwatches" class="swatch-grid-dark"></div>
+
+              <button id="autoMatchBtn" class="auto-btn" type="button">
+                <span>&#9728; Auto-match device</span>
+              </button>
+
+              <div id="fontGrid" class="font-grid"></div>
+
+              <div class="size-block">
+                <div class="control-head">
+                  <span>Text size</span>
+                  <span id="sizePct" class="control-value">100%</span>
+                </div>
+                <div class="slider-row">
+                  <button id="decSizeBtn" class="a-small" type="button" aria-label="Decrease text size" style="border:1px solid #e5e7eb;background:#f9fafb;border-radius:999px;width:26px;height:26px;cursor:pointer;">A</button>
+                  <input id="sizeSlider" class="size-slider" type="range" min="80" max="150" step="2" value="100" />
+                  <button id="incSizeBtn" class="a-large" type="button" aria-label="Increase text size" style="border:1px solid #e5e7eb;background:#f9fafb;border-radius:999px;width:26px;height:26px;cursor:pointer;line-height:1;">A</button>
+                </div>
+              </div>
+
+              <div class="control-head" style="margin-bottom:6px;">
+                <span>Line spacing</span>
+              </div>
+              <div id="spacingGroup" class="seg-control">
+                <button class="seg-btn" type="button" data-leading="1.45">Tight</button>
+                <button class="seg-btn active" type="button" data-leading="1.75">Normal</button>
+                <button class="seg-btn" type="button" data-leading="2.1">Loose</button>
+              </div>
+
+              <button id="savedPiecesBtn" class="saved-row" type="button">
+                <span class="saved-left">&#128278; <span>Saved pieces</span></span>
+                <span id="savedCount" class="saved-count">0 &rsaquo;</span>
+              </button>
+            </div>
+            <div id="savedView" style="display:none;"></div>
+          </div>
+
+          <div class="popover-footer">
+            <button id="resetBtn" class="reset-btn" type="button">&#8634; Reset</button>
+            <span>Saved on this device only.</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <article class="article-card">
+      <div class="article-meta">— দর্শন ও সাহিত্য • ৪ মিনিট পাঠ</div>
+      <h1 class="article-title">নীরব পাঠাভ্যাস এবং ধীরে পড়ার আনন্দ</h1>
+      <div class="article-content">
+        <p>ডিজিটাল কোলাহলের এই সময়ে একটানা দশ মিনিট মনোযোগ দিয়ে একটি প্রবন্ধ পড়াও যেন দুর্লভ অভ্যাসে পরিণত হয়েছে। অথচ ভালো কোনো লেখার প্রকৃত সৌন্দর্য লুকিয়ে থাকে তার গতির ধীরতায়, চোখের প্রশান্তিতে এবং শব্দের মধ্যবর্তী বিরতিতে।</p>
+        <p>উপরের <strong>Aa</strong> বাটনে ক্লিক করে আপনি আপনার পছন্দের আলো বা অন্ধকার থিম, বাংলা ফন্ট, লেখার আকার এবং লাইন স্পেসিং পরিবর্তন করে দেখতে পারবেন। প্রতিটি পছন্দ সাথে সাথে আপনার ব্রাউজারের localStorage-এ সংরক্ষিত থাকবে।</p>
+        <p>বাংলা অক্ষরের মাত্রা ও যুক্তাক্ষর যেন দীর্ঘক্ষণ পড়লেও চোখে ক্লান্তি না আনে, সে জন্য হালকা মিন্ট, পেপার ও সেপিয়া থেকে শুরু করে গভীর ফরেস্ট ও রিভার ডার্ক থিম পর্যন্ত ১৩টি রঙের সমন্বয় রাখা হয়েছে।</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'opekkha_reader_settings_preview_v2';
+
+      const lightThemes = [
+        { id: 'paper', name: 'Paper', bg: '#faf8f2', card: '#ffffff', text: '#1f2937', muted: '#5f6672', border: '#e5e0d5' },
+        { id: 'sepia', name: 'Sepia', bg: '#f4ecd8', card: '#fbf6ea', text: '#3b2f2f', muted: '#6e5c52', border: '#dcd0b3' },
+        { id: 'mint', name: 'Mint', bg: '#eef5f0', card: '#ffffff', text: '#111827', muted: '#4b5d54', border: '#cde0d3' },
+        { id: 'sky', name: 'Sky', bg: '#edf4f8', card: '#ffffff', text: '#0f172a', muted: '#475c70', border: '#cbd9e6' },
+        { id: 'clay', name: 'Clay', bg: '#f3ece9', card: '#faf6f4', text: '#292524', muted: '#685b55', border: '#ddd0c9' },
+        { id: 'bright', name: 'Bright', bg: '#ffffff', card: '#f9fafb', text: '#111827', muted: '#6b7280', border: '#e5e7eb' }
+      ];
+
+      const darkThemes = [
+        { id: 'darkblue', name: 'Dark Blue', bg: '#0f172a', card: '#1e293b', text: '#f1f5f9', muted: '#94a3b8', border: '#2c3b52' },
+        { id: 'ink', name: 'Ink', bg: '#121214', card: '#1c1c1f', text: '#e4e4e7', muted: '#a1a1aa', border: '#2c2c32' },
+        { id: 'charcoal', name: 'Charcoal', bg: '#1c1c1c', card: '#262626', text: '#f3f4f6', muted: '#a3a3a3', border: '#383838' },
+        { id: 'forest', name: 'Forest', bg: '#111d17', card: '#182921', text: '#ecfdf5', muted: '#92b2a1', border: '#263f33' },
+        { id: 'jamun', name: 'Jamun', bg: '#1a1322', card: '#251c30', text: '#f3e8ff', muted: '#b09bc4', border: '#3a2d49' },
+        { id: 'river', name: 'River', bg: '#101f24', card: '#172c33', text: '#ecfeff', muted: '#8eb0b8', border: '#26414a' },
+        { id: 'black', name: 'Black', bg: '#000000', card: '#121212', text: '#ffffff', muted: '#a3a3a3', border: '#262626' }
+      ];
+
+      const allThemes = [...lightThemes, ...darkThemes];
+
+      const fonts = [
+        { id: 'hind', label: 'Hind Siliguri', css: "'Hind Siliguri', sans-serif" },
+        { id: 'noto-sans', label: 'Noto Sans Bengali', css: "'Noto Sans Bengali', sans-serif" },
+        { id: 'noto-serif', label: 'Noto Serif Bengali', css: "'Noto Serif Bengali', serif" },
+        { id: 'tiro', label: 'Tiro Bangla', css: "'Tiro Bangla', serif" }
+      ];
+
+      const defaults = {
+        themeId: 'mint',
+        autoMatch: false,
+        fontId: 'noto-serif',
+        sizePct: 100,
+        leading: 1.75,
+        savedIds: []
+      };
+
+      let state = { ...defaults };
+      let currentView = 'main';
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...defaults, ...JSON.parse(raw) };
+      } catch (_) {}
+
+      const aaBtn = document.getElementById('aaBtn');
+      const popover = document.getElementById('settingsPopover');
+      const popoverTitleBtn = document.getElementById('popoverTitleBtn');
+      const popoverBackIcon = document.getElementById('popoverBackIcon');
+      const popoverTitle = document.getElementById('popoverTitle');
+      const closePopover = document.getElementById('closePopover');
+      const mainView = document.getElementById('mainView');
+      const savedView = document.getElementById('savedView');
+      const lightSwatches = document.getElementById('lightSwatches');
+      const darkSwatches = document.getElementById('darkSwatches');
+      const autoMatchBtn = document.getElementById('autoMatchBtn');
+      const fontGrid = document.getElementById('fontGrid');
+      const sizeSlider = document.getElementById('sizeSlider');
+      const sizePctEl = document.getElementById('sizePct');
+      const spacingGroup = document.getElementById('spacingGroup');
+      const savedCountEl = document.getElementById('savedCount');
+      const savedPiecesBtn = document.getElementById('savedPiecesBtn');
+      const bookmarkBtn = document.getElementById('bookmarkBtn');
+      const bmIcon = document.getElementById('bmIcon');
+      const bmLabel = document.getElementById('bmLabel');
+      const resetBtn = document.getElementById('resetBtn');
+      const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function renderSavedView() {
+        if (state.savedIds.length === 0) {
+          savedView.innerHTML = '<div class="saved-panel-empty">কোনো লেখা সংরক্ষিত নেই।</div>';
+          return;
+        }
+        savedView.innerHTML = '<div class="saved-item"><span>নীরব পাঠাভ্যাস এবং ধীরে পড়ার আনন্দ</span></div>';
+      }
+
+      function setView(next) {
+        currentView = next;
+        const isSaved = next === 'saved';
+        mainView.style.display = isSaved ? 'none' : 'block';
+        savedView.style.display = isSaved ? 'block' : 'none';
+        popoverBackIcon.style.display = isSaved ? 'inline' : 'none';
+        popoverTitle.textContent = isSaved ? 'Saved pieces' : 'Reader settings';
+        popoverTitleBtn.classList.toggle('clickable', isSaved);
+        if (isSaved) renderSavedView();
+      }
+
+      function applySettings() {
+        const resolvedId = state.autoMatch ? (mediaDark.matches ? 'darkblue' : 'mint') : state.themeId;
+        const theme = allThemes.find((t) => t.id === resolvedId) || lightThemes[2];
+        const font = fonts.find((f) => f.id === state.fontId) || fonts[2];
+        const size = Math.min(150, Math.max(80, state.sizePct));
+
+        const root = document.documentElement;
+        root.style.setProperty('--bg-primary', theme.bg);
+        root.style.setProperty('--bg-card', theme.card);
+        root.style.setProperty('--text-primary', theme.text);
+        root.style.setProperty('--text-secondary', theme.muted);
+        root.style.setProperty('--border-color', theme.border);
+        root.style.setProperty('--font-family', font.css);
+        root.style.setProperty('--reader-scale', String(size / 100));
+        root.style.setProperty('--reader-leading', String(state.leading));
+
+        document.querySelectorAll('.swatch-item').forEach((btn) => {
+          btn.classList.toggle('active', !state.autoMatch && btn.dataset.theme === theme.id);
+        });
+        autoMatchBtn.classList.toggle('active', state.autoMatch);
+        document.querySelectorAll('.font-card').forEach((card) => {
+          card.classList.toggle('active', card.dataset.font === font.id);
+        });
+
+        const pct = ((size - 80) / (150 - 80)) * 100;
+        sizeSlider.value = String(size);
+        sizeSlider.style.setProperty('--pct', pct + '%');
+        sizePctEl.textContent = size + '%';
+
+        spacingGroup.querySelectorAll('.seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', parseFloat(btn.dataset.leading) === state.leading);
+        });
+
+        const isSaved = state.savedIds.includes('sample-article-1');
+        savedCountEl.innerHTML = state.savedIds.length + ' &rsaquo;';
+        bmIcon.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+        bmLabel.textContent = isSaved ? 'সংরক্ষিত' : 'সংরক্ষণ';
+      }
+
+      function renderSwatches(container, list, isDark) {
+        container.innerHTML = '';
+        list.forEach((t) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch-item';
+          btn.dataset.theme = t.id;
+          btn.innerHTML =
+            '<span class="swatch-circle" style="background:' + t.bg + ';color:' + (isDark ? '#ffffff' : '#1f2937') + ';">অ</span>' +
+            '<span class="swatch-label">' + t.name + '</span>';
+          btn.addEventListener('click', () => {
+            state.autoMatch = false;
+            state.themeId = t.id;
+            persist();
+            applySettings();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderFonts() {
+        fontGrid.innerHTML = '';
+        fonts.forEach((f) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'font-card';
+          card.dataset.font = f.id;
+          card.innerHTML =
+            '<div class="font-name">' + f.label + '</div>' +
+            '<div class="font-sample" style="font-family:' + f.css + '">পড়তে আরাম লাগুক</div>';
+          card.addEventListener('click', () => {
+            state.fontId = f.id;
+            persist();
+            applySettings();
+          });
+          fontGrid.appendChild(card);
+        });
+      }
+
+      aaBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !popover.classList.contains('open');
+        popover.classList.toggle('open', open);
+        aaBtn.classList.toggle('open', open);
+        aaBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      closePopover.addEventListener('click', () => popover.classList.remove('open'));
+      popoverTitleBtn.addEventListener('click', () => { if (currentView === 'saved') setView('main'); });
+      document.addEventListener('click', (e) => {
+        if (!popover.contains(e.target) && !aaBtn.contains(e.target)) popover.classList.remove('open');
+      });
+
+      autoMatchBtn.addEventListener('click', () => {
+        state.autoMatch = !state.autoMatch;
+        persist();
+        applySettings();
+      });
+      mediaDark.addEventListener('change', () => { if (state.autoMatch) applySettings(); });
+
+      sizeSlider.addEventListener('input', () => {
+        state.sizePct = parseInt(sizeSlider.value, 10) || 100;
+        persist();
+        applySettings();
+      });
+
+      document.getElementById('decSizeBtn').addEventListener('click', () => {
+        state.sizePct = Math.max(80, state.sizePct - 5);
+        persist();
+        applySettings();
+      });
+
+      document.getElementById('incSizeBtn').addEventListener('click', () => {
+        state.sizePct = Math.min(150, state.sizePct + 5);
+        persist();
+        applySettings();
+      });
+
+      spacingGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.leading = parseFloat(btn.dataset.leading) || 1.75;
+        persist();
+        applySettings();
+      });
+
+      savedPiecesBtn.addEventListener('click', () => setView('saved'));
+      bookmarkBtn.addEventListener('click', () => {
+        const id = 'sample-article-1';
+        state.savedIds = state.savedIds.includes(id)
+          ? state.savedIds.filter((x) => x !== id)
+          : [...state.savedIds, id];
+        persist();
+        applySettings();
+        if (currentView === 'saved') renderSavedView();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state = { ...defaults, savedIds: state.savedIds };
+        persist();
+        applySettings();
+      });
+
+      renderSwatches(lightSwatches, lightThemes, false);
+      renderSwatches(darkSwatches, darkThemes, true);
+      renderFonts();
+      applySettings();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private reader profile, preferences, and notification settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["reader", "author", "admin"] },
+        "emailNotifications": { "type": "boolean" },
+        "newsletterSubscribed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "emailNotifications", "newsletterSubscribed"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved content item for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "itemId": { "type": "string", "maxLength": 128 },
+        "itemType": { "type": "string", "enum": ["article", "poem", "pearl", "wall", "series"] },
+        "title": { "type": "string", "maxLength": 240 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "collectionId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemType", "title", "collectionId"]
+    },
+    "BookmarkCollection": {
+      "title": "BookmarkCollection",
+      "description": "Named reading list collection created by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "ReadingHistory": {
+      "title": "ReadingHistory",
+      "description": "User reading history and scroll progress record.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 128 },
+        "itemType": { "type": "string", "enum": ["article", "poem", "series"] },
+        "title": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 100 },
+        "progress": { "type": "number" },
+        "lastReadAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemType", "title", "progress"]
+    },
+    "ReadingNote": {
+      "title": "ReadingNote",
+      "description": "Personal highlight or reflection note saved inside an article.",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "maxLength": 128 },
+        "articleTitle": { "type": "string", "maxLength": 240 },
+        "quote": { "type": "string", "maxLength": 600 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "articleTitle", "note"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Published essay, history, parenting, or Ramadan article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 240 },
+        "slug": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "maxLength": 50000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "section": { "type": "string", "enum": ["article", "history", "parenting", "ramadan"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "readTimeMinutes": { "type": "number" },
+        "views": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "publishDate": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "body", "category", "section", "authorId", "authorName", "status"]
+    },
+    "Poem": {
+      "title": "Poem",
+      "description": "Bengali poem published on Opekkha.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "stanzas": { "type": "string", "maxLength": 8000 },
+        "theme": { "type": "string", "maxLength": 80 },
+        "publishDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["title", "authorName", "stanzas", "status"]
+    },
+    "Pearl": {
+      "title": "Pearl",
+      "description": "Short curated wisdom quote or reflection note.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "maxLength": 1000 },
+        "source": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["text", "source", "status"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Reader comment or reply on an article.",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "maxLength": 128 },
+        "articleTitle": { "type": "string", "maxLength": 240 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "likesCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["approved", "pending", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "authorUid", "authorName", "body", "likesCount", "status"]
+    },
+    "NewsletterSubscription": {
+      "title": "NewsletterSubscription",
+      "description": "Newsletter subscription record isolated by owner or admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "frequency": { "type": "string", "enum": ["weekly", "instant"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "active", "frequency"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry submitted by visitors.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message"]
+    },
+    "Author": {
+      "title": "Author",
+      "description": "Writer or publication profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "cmsRole": { "type": "string", "enum": ["editor", "author", "contributor"] },
+        "articleCount": { "type": "number" }
+      },
+      "required": ["name", "slug", "bio"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable security and editorial audit log created strictly by the sole Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 240 },
+        "actor": { "type": "string", "maxLength": 120 },
+        "timestamp": { "type": "string", "maxLength": 60 },
+        "severity": { "type": "string", "enum": ["info", "warning", "security"] },
+        "createdAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["action", "target", "actor", "timestamp"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Global editorial configuration.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "featuredArticleId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "tagline"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "Audio and reading series with episodes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "slug": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "accent": { "type": "string", "enum": ["forest", "amber", "slate", "terracotta"] }
+      },
+      "required": ["title", "slug", "description", "category", "authorId", "authorName"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User reply or editorial notification.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 400 },
+        "articleId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and reader preferences."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved content bookmarks owned by user."
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/BookmarkCollection" },
+      "description": "Custom bookmark collections owned by user."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/ReadingHistory" },
+      "description": "Reading history and scroll progress owned by user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/ReadingNote" },
+      "description": "Personal reading notes owned by user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Inline notifications for comment replies and updates."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Editorial articles, history essays, parenting, and Ramadan pieces."
+    },
+    "/poems/{poemId}": {
+      "schema": { "$ref": "#/entities/Poem" },
+      "description": "Published Bengali poetry."
+    },
+    "/pearls/{pearlId}": {
+      "schema": { "$ref": "#/entities/Pearl" },
+      "description": "Short curated quotes and wisdom notes."
+    },
+    "/authors/{authorId}": {
+      "schema": { "$ref": "#/entities/Author" },
+      "description": "Author and publication profiles."
+    },
+    "/series/{seriesId}": {
+      "schema": { "$ref": "#/entities/Series" },
+      "description": "Audio and reading series with episodes."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Reader comments and threaded replies."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscription" },
+      "description": "Newsletter subscription records."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Public global site settings managed by admin."
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable audit log readable and creatable strictly by the single Super Admin."
+    }
+  }
+}

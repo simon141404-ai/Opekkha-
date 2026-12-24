@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "অপেক্ষা — বাংলা ডিজিটাল প্রকাশনা ও রিডিং প্ল্যাটফর্ম",
+  "short_name": "অপেক্ষা",
+  "description": "বাংলা সাহিত্য, প্রবন্ধ, ইতিহাস, কবিতা, অডিওবুক ও ধারাবাহিক আলোচনার আধুনিক রিডিং প্ল্যাটফর্ম।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eef5f0",
+  "theme_color": "#1b5e43",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

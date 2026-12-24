@@ -1,0 +1,382 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() &&
+        request.auth.token.firebase.sign_in_provider == 'google.com' &&
+        request.auth.token.email == 'simon141.404@gmail.com';
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'emailNotifications', 'newsletterSubscribed']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'role', 'emailNotifications', 'newsletterSubscribed', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        data.email is string && data.email.size() <= 200 &&
+        (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500)) &&
+        data.role in ['reader', 'author', 'admin'] &&
+        data.emailNotifications is bool &&
+        data.newsletterSubscribed is bool;
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['itemId', 'itemType', 'title', 'collectionId']) &&
+        data.keys().hasOnly(['id', 'itemId', 'itemType', 'title', 'subtitle', 'collectionId', 'createdAt']) &&
+        data.itemId is string && data.itemId.size() >= 1 && data.itemId.size() <= 128 &&
+        data.itemType in ['article', 'poem', 'pearl', 'wall', 'series'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300)) &&
+        data.collectionId is string && data.collectionId.size() <= 128;
+    }
+
+    function isValidCollection(data) {
+      return data.keys().hasAll(['name']) &&
+        data.keys().hasOnly(['id', 'name', 'description', 'createdAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 240));
+    }
+
+    function isValidHistory(data) {
+      return data.keys().hasAll(['itemId', 'itemType', 'title', 'progress']) &&
+        data.keys().hasOnly(['itemId', 'itemType', 'title', 'category', 'progress', 'lastReadAt']) &&
+        data.itemId is string && data.itemId.size() >= 1 && data.itemId.size() <= 128 &&
+        data.itemType in ['article', 'poem', 'series'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        (!('category' in data) || (data.category is string && data.category.size() <= 100)) &&
+        data.progress is number && data.progress >= 0 && data.progress <= 100;
+    }
+
+    function isValidNote(data) {
+      return data.keys().hasAll(['articleId', 'articleTitle', 'note']) &&
+        data.keys().hasOnly(['id', 'articleId', 'articleTitle', 'quote', 'note', 'createdAt']) &&
+        data.articleId is string && data.articleId.size() >= 1 && data.articleId.size() <= 128 &&
+        data.articleTitle is string && data.articleTitle.size() >= 1 && data.articleTitle.size() <= 240 &&
+        (!('quote' in data) || (data.quote is string && data.quote.size() <= 600)) &&
+        data.note is string && data.note.size() >= 1 && data.note.size() <= 1000;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['title', 'message', 'read']) &&
+        data.keys().hasOnly(['id', 'title', 'message', 'articleId', 'read', 'createdAt']) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 400 &&
+        (!('articleId' in data) || (data.articleId is string && data.articleId.size() <= 128)) &&
+        data.read is bool;
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll(['title', 'slug', 'body', 'category', 'section', 'authorId', 'authorName', 'status']) &&
+        data.keys().hasOnly(['id', 'title', 'slug', 'subtitle', 'excerpt', 'body', 'category', 'section', 'contentType', 'authorId', 'authorName', 'image', 'audioUrl', 'videoUrl', 'tags', 'readTimeMinutes', 'views', 'featured', 'status', 'publishDate', 'scheduledAt', 'timezone', 'updatedAt', 'deletedAt', 'seo']) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 160 &&
+        (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 600)) &&
+        (!('excerpt' in data) || (data.excerpt is string && data.excerpt.size() <= 600)) &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 60000 &&
+        data.category is string && data.category.size() <= 80 &&
+        data.section in ['article', 'history', 'parenting', 'ramadan'] &&
+        data.authorId is string && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() <= 120 &&
+        (!('image' in data) || (data.image is string && data.image.size() <= 800)) &&
+        (!('audioUrl' in data) || (data.audioUrl is string && data.audioUrl.size() <= 800)) &&
+        (!('videoUrl' in data) || (data.videoUrl is string && data.videoUrl.size() <= 800)) &&
+        (!('tags' in data) || (data.tags is list && data.tags.size() <= 20)) &&
+        (!('readTimeMinutes' in data) || (data.readTimeMinutes is number && data.readTimeMinutes >= 1 && data.readTimeMinutes <= 180)) &&
+        (!('views' in data) || (data.views is number && data.views >= 0)) &&
+        (!('featured' in data) || data.featured is bool) &&
+        data.status in ['draft', 'pending_review', 'approved', 'scheduled', 'published', 'archived', 'trash'] &&
+        (!('publishDate' in data) || (data.publishDate is string && data.publishDate.size() <= 60));
+    }
+
+    function isValidPoem(data) {
+      return data.keys().hasAll(['title', 'authorName', 'stanzas', 'status']) &&
+        data.keys().hasOnly(['id', 'title', 'authorId', 'authorName', 'stanzas', 'theme', 'publishDate', 'status']) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.authorName is string && data.authorName.size() <= 120 &&
+        data.stanzas is string && data.stanzas.size() >= 1 && data.stanzas.size() <= 8000 &&
+        (!('authorId' in data) || (data.authorId is string && data.authorId.size() <= 128)) &&
+        (!('theme' in data) || (data.theme is string && data.theme.size() <= 80)) &&
+        (!('publishDate' in data) || (data.publishDate is string && data.publishDate.size() <= 40)) &&
+        data.status in ['draft', 'pending_review', 'approved', 'scheduled', 'published', 'archived', 'trash'];
+    }
+
+    function isValidPearl(data) {
+      return data.keys().hasAll(['text', 'source', 'status']) &&
+        data.keys().hasOnly(['id', 'text', 'source', 'category', 'status']) &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 1000 &&
+        data.source is string && data.source.size() >= 1 && data.source.size() <= 160 &&
+        (!('category' in data) || (data.category is string && data.category.size() <= 80)) &&
+        data.status in ['draft', 'pending_review', 'approved', 'scheduled', 'published', 'archived', 'trash'];
+    }
+
+    function isValidAuthor(data) {
+      return data.keys().hasAll(['name', 'slug', 'bio']) &&
+        data.keys().hasOnly(['id', 'name', 'slug', 'role', 'bio', 'email', 'cmsRole', 'initials', 'accent', 'articleCount', 'socials']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 &&
+        (!('role' in data) || (data.role is string && data.role.size() <= 100)) &&
+        data.bio is string && data.bio.size() <= 1000 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        (!('cmsRole' in data) || data.cmsRole in ['editor', 'author', 'contributor']) &&
+        (!('initials' in data) || (data.initials is string && data.initials.size() <= 8)) &&
+        (!('accent' in data) || (data.accent is string && data.accent.size() <= 32)) &&
+        (!('articleCount' in data) || (data.articleCount is number && data.articleCount >= 0));
+    }
+
+    function isValidSeries(data) {
+      return data.keys().hasAll(['title', 'slug', 'description', 'category', 'authorId', 'authorName']) &&
+        data.keys().hasOnly(['id', 'title', 'slug', 'description', 'category', 'authorId', 'authorName', 'coverImage', 'accent', 'episodes']) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 140 &&
+        data.description is string && data.description.size() <= 1000 &&
+        data.category is string && data.category.size() <= 80 &&
+        data.authorId is string && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() <= 120 &&
+        (!('coverImage' in data) || (data.coverImage is string && data.coverImage.size() <= 800)) &&
+        (!('accent' in data) || data.accent in ['forest', 'amber', 'slate', 'terracotta']) &&
+        (!('episodes' in data) || (data.episodes is list && data.episodes.size() <= 60));
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['articleId', 'authorUid', 'authorName', 'body', 'likesCount', 'status']) &&
+        data.keys().hasOnly(['id', 'articleId', 'articleTitle', 'parentId', 'authorUid', 'authorName', 'body', 'likesCount', 'status', 'createdAt', 'updatedAt']) &&
+        data.articleId is string && data.articleId.size() >= 1 && data.articleId.size() <= 128 &&
+        (!('articleTitle' in data) || (data.articleTitle is string && data.articleTitle.size() <= 240)) &&
+        (!('parentId' in data) || (data.parentId is string && data.parentId.size() <= 128)) &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 2000 &&
+        data.likesCount is number && data.likesCount >= 0 &&
+        data.status in ['approved', 'pending', 'flagged'];
+    }
+
+    function isValidNewsletter(data) {
+      return data.keys().hasAll(['email', 'active', 'frequency']) &&
+        data.keys().hasOnly(['email', 'userId', 'active', 'frequency', 'updatedAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        (!('userId' in data) || (data.userId is string && data.userId.size() <= 128)) &&
+        data.active is bool &&
+        data.frequency in ['weekly', 'instant'];
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message']) &&
+        data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'createdAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 3000;
+    }
+
+    function isValidSiteSetting(data) {
+      return data.keys().hasAll(['siteName', 'tagline']) &&
+        data.keys().hasOnly(['siteName', 'tagline', 'featuredArticleId', 'updatedAt']) &&
+        data.siteName is string && data.siteName.size() >= 1 && data.siteName.size() <= 120 &&
+        data.tagline is string && data.tagline.size() >= 1 && data.tagline.size() <= 240 &&
+        (!('featuredArticleId' in data) || (data.featuredArticleId is string && data.featuredArticleId.size() <= 128));
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasAll(['action', 'target', 'actor', 'timestamp']) &&
+        data.keys().hasOnly(['id', 'action', 'target', 'actor', 'timestamp', 'severity', 'createdAt']) &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 120 &&
+        data.target is string && data.target.size() >= 1 && data.target.size() <= 240 &&
+        data.actor is string && data.actor.size() >= 1 && data.actor.size() <= 120 &&
+        data.timestamp is string && data.timestamp.size() >= 1 && data.timestamp.size() <= 60 &&
+        (!('severity' in data) || data.severity in ['info', 'warning', 'security']) &&
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 60));
+    }
+
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+
+    match /admin_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAdminLog(incoming());
+      allow update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isOwner(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid && incoming().role == 'reader';
+      allow update: if isValidId(userId) && isValidUserProfile(incoming()) && (
+        (isAdmin() && incoming().role in ['reader', 'author'] && incoming().uid == existing().uid) || (
+          isOwner(userId) &&
+          incoming().uid == existing().uid &&
+          incoming().role == existing().role &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'emailNotifications', 'newsletterSubscribed', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId) && isValidId(bookmarkId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId) && isValidBookmark(incoming());
+        allow update: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId) && isValidBookmark(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['collectionId', 'title', 'subtitle']);
+        allow delete: if isValidId(userId) && isValidId(bookmarkId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /collections/{collectionId} {
+        allow get: if isValidId(userId) && isValidId(collectionId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(collectionId) && isOwner(userId) && isValidCollection(incoming());
+        allow update: if isValidId(userId) && isValidId(collectionId) && isOwner(userId) && isValidCollection(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description']);
+        allow delete: if isValidId(userId) && isValidId(collectionId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /history/{historyId} {
+        allow get: if isValidId(userId) && isValidId(historyId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(historyId) && isOwner(userId) && isValidHistory(incoming());
+        allow update: if isValidId(userId) && isValidId(historyId) && isOwner(userId) && isValidHistory(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'lastReadAt', 'title', 'category']);
+        allow delete: if isValidId(userId) && isValidId(historyId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /notes/{noteId} {
+        allow get: if isValidId(userId) && isValidId(noteId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(noteId) && isOwner(userId) && isValidNote(incoming());
+        allow update: if isValidId(userId) && isValidId(noteId) && isOwner(userId) && isValidNote(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['note', 'quote']);
+        allow delete: if isValidId(userId) && isValidId(noteId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /notifications/{notifId} {
+        allow get: if isValidId(userId) && isValidId(notifId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(notifId) && isVerified() && isValidNotification(incoming());
+        allow update: if isValidId(userId) && isValidId(notifId) && isOwner(userId) && isValidNotification(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isValidId(userId) && isValidId(notifId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isValidId(articleId) && isAdmin() && isValidArticle(incoming());
+      allow update: if isValidId(articleId) && isAdmin() && isValidArticle(incoming());
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    match /poems/{poemId} {
+      allow get: if isValidId(poemId) && (existing().status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isValidId(poemId) && isAdmin() && isValidPoem(incoming());
+      allow update: if isValidId(poemId) && isAdmin() && isValidPoem(incoming());
+      allow delete: if isValidId(poemId) && isAdmin();
+    }
+
+    match /pearls/{pearlId} {
+      allow get: if isValidId(pearlId) && (existing().status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isValidId(pearlId) && isAdmin() && isValidPearl(incoming());
+      allow update: if isValidId(pearlId) && isAdmin() && isValidPearl(incoming());
+      allow delete: if isValidId(pearlId) && isAdmin();
+    }
+
+    match /authors/{authorId} {
+      allow get: if isValidId(authorId);
+      allow list: if true;
+      allow create, update: if isValidId(authorId) && isAdmin() && isValidAuthor(incoming());
+      allow delete: if isValidId(authorId) && isAdmin();
+    }
+
+    match /series/{seriesId} {
+      allow get: if isValidId(seriesId);
+      allow list: if true;
+      allow create, update: if isValidId(seriesId) && isAdmin() && isValidSeries(incoming());
+      allow delete: if isValidId(seriesId) && isAdmin();
+    }
+
+    match /comments/{commentId} {
+      allow get: if isValidId(commentId) && (existing().status == 'approved' || isOwner(existing().authorUid) || isAdmin());
+      allow list: if resource.data.status == 'approved' || isAdmin() || (isSignedIn() && resource.data.authorUid == request.auth.uid);
+      allow create: if isValidId(commentId) && isVerified() && isValidComment(incoming()) &&
+        incoming().authorUid == request.auth.uid && incoming().status == 'approved' && incoming().likesCount == 0;
+      allow update: if isValidId(commentId) && isValidComment(incoming()) && (
+        isAdmin() ||
+        (isOwner(existing().authorUid) && incoming().authorUid == existing().authorUid && incoming().articleId == existing().articleId &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['body', 'updatedAt'])) ||
+        (isVerified() && incoming().authorUid == existing().authorUid && incoming().articleId == existing().articleId &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['likesCount']) && incoming().likesCount == existing().likesCount + 1) ||
+        (isVerified() && incoming().authorUid == existing().authorUid && incoming().articleId == existing().articleId &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status']) && incoming().status == 'flagged')
+      );
+      allow delete: if isValidId(commentId) && (isOwner(existing().authorUid) || isAdmin());
+    }
+
+    match /newsletter/{subscriberId} {
+      allow get: if isValidId(subscriberId) && (isOwner(subscriberId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(subscriberId) && isSignedIn() && isOwner(subscriberId) && isValidNewsletter(incoming()) && incoming().userId == request.auth.uid;
+      allow update: if isValidId(subscriberId) && isValidNewsletter(incoming()) && (
+        isAdmin() || (isOwner(subscriberId) && incoming().userId == existing().userId && incoming().diff(existing()).affectedKeys().hasOnly(['active', 'frequency', 'updatedAt', 'email']))
+      );
+      allow delete: if isValidId(subscriberId) && (isOwner(subscriberId) || isAdmin());
+    }
+
+    match /contact_messages/{messageId} {
+      allow get, list, update, delete: if isAdmin();
+      allow create: if isValidId(messageId) && isValidContactMessage(incoming());
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['name', 'slug']) &&
+        data.keys().hasOnly(['id', 'name', 'slug', 'description', 'parentId', 'image']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 100 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 400)) &&
+        (!('parentId' in data) || (data.parentId is string && data.parentId.size() <= 128)) &&
+        (!('image' in data) || (data.image is string && data.image.size() <= 800));
+    }
+
+    match /categories/{catId} {
+      allow get, list: if true;
+      allow create, update: if isValidId(catId) && isAdmin() && isValidCategory(incoming());
+      allow delete: if isValidId(catId) && isAdmin();
+    }
+
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSiteSetting(incoming());
+      allow delete: if false;
+    }
+  }
+}

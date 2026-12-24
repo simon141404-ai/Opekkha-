@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অপেক্ষা — Other Categories Widget Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #1b5e43;
+      --badge-bg: #f3f4f6;
+      --badge-text: #374151;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .page-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .list-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .list-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: #d1d5db;
+    }
+
+    .article-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .article-name {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 19px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .article-excerpt {
+      font-size: 14px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Sticky Right Sidebar Widget */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+    }
+
+    .categories-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .widget-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .widget-all-btn {
+      border: none;
+      background: transparent;
+      color: #6b7280;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .widget-all-btn:hover,
+    .widget-all-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-row {
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      color: #1f2937;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cat-row:hover {
+      color: var(--accent);
+      background: #f9fafb;
+    }
+
+    .cat-row.active {
+      color: var(--accent);
+      background: #ecfdf5;
+    }
+
+    .cat-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cat-row:hover .cat-badge,
+    .cat-row.active .cat-badge {
+      background: rgba(27, 94, 67, 0.12);
+      color: var(--accent);
+    }
+
+    .cat-name {
+      font-size: 14.5px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .cat-row.active .cat-name {
+      font-weight: 700;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: #9ca3af;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 820px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">অপেক্ষা</div>
+      <span style="font-size:13px;color:#6b7280;">Other Categories Widget Preview</span>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <section>
+      <div class="list-head">
+        <h1 id="activeHeading" class="list-title">সকল লেখা</h1>
+        <span id="activeCount" class="list-count"></span>
+      </div>
+      <div id="articlesGrid" class="articles-grid"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="categories-card">
+        <div class="widget-header">
+          <h2 class="widget-title">Other categories</h2>
+          <button id="allBtn" class="widget-all-btn active" type="button">All 10</button>
+        </div>
+        <div id="catList" class="cat-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      // Extract the first Bengali grapheme cluster (handles conjuncts like প্র & matras like ফে, বি, ভা)
+      function getBengaliMonogram(name) {
+        const trimmed = (name || '').trim();
+        if (!trimmed) return 'অ';
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter('bn', { granularity: 'grapheme' });
+          const first = segmenter.segment(trimmed)[Symbol.iterator]().next();
+          if (first && !first.done && first.value && first.value.segment) {
+            return first.value.segment;
+          }
+        }
+        // Fallback regex matching Bengali base char + virama conjuncts + trailing vowel signs
+        const match = trimmed.match(/^[\u0980-\u09FF](?:\u09CD[\u0980-\u09FF])*[\u0981-\u0983\u09BE-\u09CC\u09D7]?/);
+        return match ? match[0] : trimmed.charAt(0);
+      }
+
+      const categories = [
+        'অন্যান্য',
+        'ইসলাম',
+        'উম্মাহ',
+        'প্রকাশিত',
+        'ফেমিনিজম',
+        'বিভিন্ন',
+        'ভালোবাসা',
+        'সততা ও সংঘাত',
+        'সমসাময়িক',
+        'ইতিহাস'
+      ];
+
+      const articles = [
+        { category: 'ইসলাম', title: 'সময়ের মূল্যায়ন ও অন্তরের প্রশান্তি', excerpt: 'দৈনন্দিন ব্যস্ততার মাঝে আত্মশুদ্ধি ও নীরব ভাবনার গুরুত্ব নিয়ে সংক্ষিপ্ত প্রবন্ধ।' },
+        { category: 'উম্মাহ', title: 'সম্মিলিত চেতনা ও সামাজিক দায়বদ্ধতা', excerpt: 'সমাজের প্রতিটি স্তরে পারস্পরিক সহমর্মিতা ও ন্যায়ের চর্চা কীভাবে দৃঢ় করা যায়।' },
+        { category: 'প্রকাশিত', title: 'নীরব অপেক্ষার দিনলিপি', excerpt: 'মুদ্রিত সংকলন থেকে বাছাই করা কিছু স্মৃতিকথা ও চিঠিপত্রের পাঠ।' },
+        { category: 'ফেমিনিজম', title: 'আধুনিক সমাজে মর্যাদা ও ভারসাম্য', excerpt: 'পারিবারিক ও সামাজিক পরিসরে নারীর সম্মান এবং সমকালীন বিতর্কের নির্মোহ বিশ্লেষণ।' },
+        { category: 'বিভিন্ন', title: 'শহরের কোলাহলে একটি শান্ত বিকেল', excerpt: 'বৃষ্টিভেজা সন্ধ্যায় পুরোনো বইয়ের দোকানে কাটানো কয়েক ঘণ্টার অনুভূতি।' },
+        { category: 'ভালোবাসা', title: 'অব্যক্ত যত্নের ভাষা', excerpt: 'বড় শব্দের আড়ালে থাকা ছোট ছোট ত্যাগ ও সহানুভূতির গল্প।' },
+        { category: 'সততা ও সংঘাত', title: 'সত্যের পক্ষে দাঁড়ানোর নৈতিক সাহস', excerpt: 'ব্যক্তিগত স্বার্থ ও নৈতিকতার দ্বন্দ্বে কীভাবে সঠিক সিদ্ধান্ত নেওয়া যায়।' },
+        { category: 'সমসাময়িক', title: 'ডিজিটাল ক্লান্তি ও ধীর পাঠের ফিরতি যাত্রা', excerpt: 'অবিরাম নোটিফিকেশনের ভিড়ে গভীর মনোযোগ ফিরিয়ে আনার সহজ উপায়।' },
+        { category: 'অন্যান্য', title: 'পুরোনো চিঠির গন্ধ', excerpt: 'হাতে লেখা চিঠির আন্তরিকতা ও হারিয়ে যাওয়া সময়ের কিছু টুকরো ছবি।' },
+        { category: 'ইতিহাস', title: 'কুফা থেকে বাগদাদ: জ্ঞানচর্চার পথরেখা', excerpt: 'প্রাচীন পাঠাগার ও অনুবাদ আন্দোলনের অজানা অধ্যায়।' }
+      ];
+
+      let activeCategory = null;
+
+      const catList = document.getElementById('catList');
+      const allBtn = document.getElementById('allBtn');
+      const articlesGrid = document.getElementById('articlesGrid');
+      const activeHeading = document.getElementById('activeHeading');
+      const activeCount = document.getElementById('activeCount');
+
+      function render() {
+        const filtered = activeCategory
+          ? articles.filter((a) => a.category === activeCategory)
+          : articles;
+
+        activeHeading.textContent = activeCategory || 'সকল লেখা';
+        activeCount.textContent = filtered.length + ' টি লেখা';
+        allBtn.classList.toggle('active', !activeCategory);
+        allBtn.textContent = 'All ' + categories.length;
+
+        articlesGrid.innerHTML = '';
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'article-card';
+          card.innerHTML =
+            '<div class="article-cat">— ' + item.category + '</div>' +
+            '<h3 class="article-name">' + item.title + '</h3>' +
+            '<p class="article-excerpt">' + item.excerpt + '</p>';
+          articlesGrid.appendChild(card);
+        });
+
+        catList.innerHTML = '';
+        categories.forEach((cat) => {
+          const count = articles.filter((a) => a.category === cat).length;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'cat-row' + (activeCategory === cat ? ' active' : '');
+          row.innerHTML =
+            '<span class="cat-badge">' + getBengaliMonogram(cat) + '</span>' +
+            '<span class="cat-name">' + cat + '</span>' +
+            '<span class="cat-count">' + count + '</span>';
+          row.addEventListener('click', () => {
+            activeCategory = activeCategory === cat ? null : cat;
+            render();
+          });
+          catList.appendChild(row);
+        });
+      }
+
+      allBtn.addEventListener('click', () => {
+        activeCategory = null;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

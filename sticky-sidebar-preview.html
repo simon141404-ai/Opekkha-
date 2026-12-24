@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sticky Reading Progress &amp; Action Bar — Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafaf9;
+        --card: #ffffff;
+        --border: #e5e7eb;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --accent: #286b4b;
+        --accent-soft: #ecf5f0;
+        --article-font-size: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+        line-height: 1.75;
+        padding-bottom: 84px;
+      }
+
+      .page-wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: grid;
+        grid-template-columns: 200px minmax(0, 720px);
+        gap: 40px;
+        align-items: start;
+      }
+
+      /* Sticky Left Sidebar (Desktop) */
+      .sidebar-widget {
+        position: sticky;
+        top: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+
+      .progress-label {
+        margin: 0 0 10px 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+        transition: color 0.3s ease;
+      }
+
+      .progress-label.is-complete {
+        color: #1b5e43;
+        font-weight: 600;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 6px;
+        background: #f3f4f6;
+        border-radius: 999px;
+      }
+
+      @keyframes readingShimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+
+      @keyframes readingCompletePulse {
+        0%, 100% {
+          box-shadow: 0 0 8px rgba(27, 94, 67, 0.35);
+          filter: brightness(1);
+        }
+        50% {
+          box-shadow: 0 0 14px rgba(46, 139, 87, 0.65);
+          filter: brightness(1.08);
+        }
+      }
+
+      .progress-fill {
+        position: relative;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #1b5e43, #2e8b57);
+        border-radius: 999px;
+        box-shadow: 0 0 8px rgba(27, 94, 67, 0.4);
+        transition: width 0.2s ease-out;
+        overflow: hidden;
+      }
+
+      .progress-fill::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+        animation: readingShimmer 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .progress-fill.is-complete {
+        animation: readingCompletePulse 2.4s ease-in-out infinite;
+      }
+
+      .progress-fill.is-complete::after {
+        animation: none;
+        opacity: 0;
+      }
+
+      .actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .icon-btn:hover {
+        background: #f3f4f6;
+        transform: translateY(-1px);
+      }
+
+      .icon-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .size-hint {
+        margin: 0;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* Article Styles */
+      .article {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 40px 44px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-family: 'Noto Serif Bengali', Georgia, serif;
+        font-size: 34px;
+        line-height: 1.3;
+        color: #111827;
+      }
+
+      .subtitle {
+        margin: 0 0 28px;
+        font-size: 17px;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 22px;
+      }
+
+      .article-body {
+        font-family: 'Noto Serif Bengali', Georgia, serif;
+        font-size: var(--article-font-size);
+        line-height: 1.9;
+        color: #1f2937;
+        transition: font-size 0.2s ease;
+      }
+
+      .article-body h2 {
+        font-size: 1.35em;
+        margin: 34px 0 12px;
+        color: #111827;
+      }
+
+      .article-body p {
+        margin: 0 0 20px;
+      }
+
+      .article-body blockquote {
+        margin: 26px 0;
+        padding: 14px 20px;
+        border-left: 3px solid var(--accent);
+        background: #f9fafb;
+        color: #374151;
+        border-radius: 0 8px 8px 0;
+        font-style: italic;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%) translateY(16px);
+        background: #111827;
+        color: #fff;
+        font-size: 12px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 50;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Mobile Fixed Bottom Bar */
+      @media (max-width: 900px) {
+        .page-wrap {
+          grid-template-columns: 1fr;
+          padding: 20px 16px;
+          gap: 16px;
+        }
+
+        .article {
+          padding: 26px 22px;
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+
+        .sidebar-widget {
+          position: fixed;
+          top: auto;
+          left: 12px;
+          right: 12px;
+          bottom: 12px;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 10px 12px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+          z-index: 40;
+          gap: 12px;
+        }
+
+        .sidebar-widget .card {
+          border: 0;
+          padding: 0;
+          box-shadow: none;
+          background: transparent;
+        }
+
+        .progress-card {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .progress-label {
+          font-size: 11px;
+          margin-bottom: 5px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .actions-row {
+          padding: 0;
+          gap: 5px;
+          flex-shrink: 0;
+        }
+
+        .icon-btn {
+          width: 32px;
+          height: 32px;
+          font-size: 11px;
+        }
+
+        .size-hint {
+          display: none;
+        }
+
+        .toast {
+          bottom: 82px;
+        }
+      }
+
+      @media print {
+        .sidebar-widget,
+        .toast {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .page-wrap {
+          display: block;
+          padding: 0;
+        }
+        .article {
+          border: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrap">
+      <!-- Sticky Left Sidebar Widget -->
+      <aside class="sidebar-widget" aria-label="Reading progress and actions">
+        <div class="card progress-card">
+          <p class="progress-label" id="read-progress-text">0 min left of 0 min read</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="card actions-row">
+          <button type="button" class="icon-btn" id="btn-share" title="Share article" aria-label="Share article">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-print" title="Print article" aria-label="Print article">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-bookmark" title="Save bookmark" aria-label="Save bookmark">
+            <svg id="bookmark-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-font" title="Cycle font size" aria-label="Cycle font size">
+            Aa
+          </button>
+        </div>
+
+        <p class="size-hint" id="size-hint">Font: Normal</p>
+      </aside>
+
+      <!-- Sample Blog Article -->
+      <article class="article" id="sample-article">
+        <p class="eyebrow">সাহিত্য ও জীবনদর্শন · অপেক্ষা</p>
+        <h1>নীরবতার শিল্প: দ্রুতগতির যুগে ধীর পাঠের আনন্দ</h1>
+        <p class="subtitle">যেখানে প্রতিটি বাক্য কেবল তথ্য নয়, বরং আত্মার সঙ্গে একটি শান্ত সংলাপ।</p>
+
+        <div class="article-body" id="article-body">
+          <p>আজকের ডিজিটাল পৃথিবীতে আমরা প্রতিদিন অসংখ্য শিরোনাম পড়ি, হাজারো সংক্ষিপ্ত বার্তা দেখি, কিন্তু খুব কম লেখাই আমাদের ভেতরে দীর্ঘস্থায়ী ছাপ ফেলে। কারণ গভীর পাঠ কেবল চোখের কাজ নয়; এটি মনোযোগ, নীরবতা ও সময়ের একটি যৌথ সাধনা।</p>
+
+          <p>In a world engineered for endless scrolling, pausing over a single paragraph feels quietly revolutionary. Slow reading restores the rhythm of contemplation—letting metaphors breathe and ideas settle deeply into memory before we move on to the next screen.</p>
+
+          <blockquote>“যে বইটি বারবার ফিরে পড়তে ইচ্ছে করে, সেটি কেবল কাগজের স্তূপ নয়—সেটি সময়ের ওপারে থাকা একজন বিশ্বস্ত বন্ধু।”</blockquote>
+
+          <h2>কেন ধীর পাঠ আমাদের মনকে শান্ত করে?</h2>
+          <p>যখন আমরা তাড়াহুড়ো না করে একটি প্রবন্ধ পড়ি, তখন মস্তিষ্ক কেবল শব্দগুলো স্ক্যান করে না; বরং প্রতিটি চিন্তার পেছনের আবেগ, যুক্তি এবং অভিজ্ঞতাকে নিজের জীবনের সঙ্গে মিলিয়ে নেয়। এতে যেমন পাঠের আনন্দ বাড়ে, তেমনি বাড়ে ধৈর্য ও সহানুভূতি।</p>
+
+          <p>Research in reading psychology shows that readers who engage with long-form essays without distractions retain far more nuance than those who skim headlines across fragmented feeds. Even ten minutes of uninterrupted evening reading lowers mental clutter and deepens clarity.</p>
+
+          <h2>একটি শান্ত পাঠাভ্যাস গড়ে তোলার সহজ পথ</h2>
+          <p>প্রতিদিন ঘুমানোর আগে মাত্র পনেরো মিনিট ফোন দূরে রেখে একটি ভালো প্রবন্ধ বা কবিতা পড়ার অভ্যাস তৈরি করুন। পছন্দমতো ফন্ট সাইজ, পরিষ্কার মার্জিন এবং আরামদায়ক আলো আপনার পাঠের অভিজ্ঞতাকে বদলে দিতে পারে।</p>
+
+          <p>Start small and keep it sacred. Bookmark essays you want to revisit during quiet weekend mornings. Jot down a single reflection sentence beside your favorite quote. Over a month, those small moments accumulate into a rich inner library.</p>
+
+          <h2>অপেক্ষার সৌন্দর্য</h2>
+          <p>সব ভালো জিনিসই একটু অপেক্ষা চায়—ভোরের প্রথম আলো, চায়ের কাপের উষ্ণতা কিংবা একটি সার্থক প্রবন্ধের শেষ অনুচ্ছেদ। তাই পরের বার কোনো দীর্ঘ লেখা সামনে এলে তাড়াহুড়ো করবেন না। ধীরে পড়ুন, থামুন এবং শব্দগুলোর ভেতরে নিজের প্রতিধ্বনি শুনুন।</p>
+
+          <p>Reading well is an act of patience and hospitality. When you give an author your unhurried attention, you also give yourself the gift of stillness—a rare sanctuary in a noisy century.</p>
+
+          <p>পরিশেষে বলা যায়, ধীর পাঠ কোনো বিলাসিতা নয়; বরং কোলাহলময় আধুনিক সময়ে নিজের মনন ও আত্মার যত্ন নেওয়ার সবচেয়ে সহজ ও সুন্দর উপায়।</p>
+        </div>
+      </article>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        const ARTICLE_ID = 'opekkha-sample-slow-reading';
+        const BOOKMARK_KEY = 'preview_bookmark_' + ARTICLE_ID;
+        const FONT_KEY = 'preview_font_step';
+        const FONT_SIZES = [
+          { label: 'Normal', size: '18px' },
+          { label: 'Large', size: '21px' },
+          { label: 'Extra Large', size: '24px' },
+        ];
+
+        const articleBody = document.getElementById('article-body');
+        const progressText = document.getElementById('read-progress-text');
+        const progressFill = document.getElementById('progress-fill');
+        const progressWrap = document.getElementById('progress-bar-wrap');
+        const btnShare = document.getElementById('btn-share');
+        const btnPrint = document.getElementById('btn-print');
+        const btnBookmark = document.getElementById('btn-bookmark');
+        const bookmarkIcon = document.getElementById('bookmark-icon');
+        const btnFont = document.getElementById('btn-font');
+        const sizeHint = document.getElementById('size-hint');
+        const toast = document.getElementById('toast');
+
+        let toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        // Calculate total read time at 200 words per minute
+        const wordCount = articleBody.innerText.trim().split(/\s+/).filter(Boolean).length;
+        const totalMin = Math.max(1, Math.ceil(wordCount / 200));
+
+        function updateProgress() {
+          const rect = document.getElementById('sample-article').getBoundingClientRect();
+          const totalScrollable = Math.max(1, rect.height - window.innerHeight * 0.6);
+          const scrolled = Math.max(0, -rect.top);
+          const pct = Math.max(0, Math.min(100, Math.round((scrolled / totalScrollable) * 100)));
+          const minLeft = Math.max(0, Math.ceil(totalMin * (1 - pct / 100)));
+
+          const isComplete = pct >= 100;
+          progressFill.style.width = pct + '%';
+          progressFill.classList.toggle('is-complete', isComplete);
+          progressText.classList.toggle('is-complete', isComplete);
+          progressWrap.setAttribute('aria-valuenow', String(pct));
+          progressText.textContent = isComplete
+            ? 'পড়া সম্পন্ন হয়েছে ✓'
+            : minLeft + ' min left of ' + totalMin + ' min read';
+        }
+
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+
+        // Share button
+        btnShare.addEventListener('click', async () => {
+          const url = window.location.href;
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: document.title, url });
+              return;
+            } catch (_) {}
+          }
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast('Link copied to clipboard');
+          } catch (_) {
+            showToast('Unable to copy link');
+          }
+        });
+
+        // Print button
+        btnPrint.addEventListener('click', () => window.print());
+
+        // Bookmark toggle in localStorage
+        function renderBookmark() {
+          const saved = localStorage.getItem(BOOKMARK_KEY) === '1';
+          btnBookmark.classList.toggle('active', saved);
+          bookmarkIcon.setAttribute('fill', saved ? 'currentColor' : 'none');
+        }
+        renderBookmark();
+        btnBookmark.addEventListener('click', () => {
+          const next = localStorage.getItem(BOOKMARK_KEY) !== '1';
+          localStorage.setItem(BOOKMARK_KEY, next ? '1' : '0');
+          renderBookmark();
+          showToast(next ? 'Saved to bookmarks' : 'Removed from bookmarks');
+        });
+
+        // Font Size cycler (Normal -> Large -> Extra Large)
+        let fontIdx = parseInt(localStorage.getItem(FONT_KEY) || '0', 10);
+        if (isNaN(fontIdx) || fontIdx < 0 || fontIdx >= FONT_SIZES.length) fontIdx = 0;
+
+        function applyFont() {
+          const preset = FONT_SIZES[fontIdx];
+          document.documentElement.style.setProperty('--article-font-size', preset.size);
+          sizeHint.textContent = 'Font: ' + preset.label;
+          localStorage.setItem(FONT_KEY, String(fontIdx));
+        }
+        applyFont();
+
+        btnFont.addEventListener('click', () => {
+          fontIdx = (fontIdx + 1) % FONT_SIZES.length;
+          applyFont();
+          showToast('Font size: ' + FONT_SIZES[fontIdx].label);
+        });
+      })();
+    </script>
+  </body>
+</html>
