@@ -96,7 +96,7 @@ type ApiRequest = {
 type ApiResponse = {
   status: (code: number) => ApiResponse;
   json: (body: unknown) => void;
-  setHeader: (name: string, value: string) => void;
+  setHeader: (name: string, value: string | string[]) => void;
   end: (body?: string) => void;
 };
 
@@ -134,7 +134,8 @@ export function buildCookie(req: ApiRequest, name: string, value: string, maxAge
 }
 
 export function setCookies(res: ApiResponse, cookies: string[]): void {
-  res.setHeader('Set-Cookie', cookies.join(', '));
+  // One header per cookie: browsers drop or mangle a comma-joined Set-Cookie.
+  res.setHeader('Set-Cookie', cookies);
 }
 
 export function clearCookie(req: ApiRequest, name: string): string {
